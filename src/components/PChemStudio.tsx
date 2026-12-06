@@ -639,9 +639,9 @@ export function PChemStudio() {
         {activeTab === "formulas" && <FormulaVault />}
       </main>
 
-      {/* Docked Floating Desmos-style Scientific Calculator */}
+      {/* Docked Floating Desmos Scientific Calculator */}
       {calcOpen && (
-        <div className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-[380px]">
+        <div className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-[460px]">
           <ScientificCalculator
             onClose={() => setCalcOpen(false)}
             canInsert={Boolean(calcInsertFn)}

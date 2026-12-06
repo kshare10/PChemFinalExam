@@ -2,3 +2,4 @@ Study Materials/
 *.docx
 *.pdf
 /tmp/
+.env*
