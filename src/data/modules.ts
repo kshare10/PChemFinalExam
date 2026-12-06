@@ -8,7 +8,7 @@ export const MODULES: ModuleMeta[] = [
     chapters: "Ch. 1 (1.1–1.8) & Ch. 2 (2.1–2.3, 2.6)",
     accentColor: "cyan",
     bigIdea:
-      "Connect macroscopic P-V-T state variables (ideal, van der Waals, Redlich–Kwong, virial, critical condensation) to microscopic molecular speeds, kinetic energy (3/2 k_B T), and atmospheric pressure vs altitude.",
+      "Connect macroscopic P-V-T state variables (ideal, van der Waals, Redlich–Kwong, critical condensation) to microscopic molecular speeds, kinetic energy (3/2 k_B T), and atmospheric pressure vs altitude.",
     sectionIds: [
       "1.1",
       "1.2",

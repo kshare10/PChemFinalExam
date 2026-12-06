@@ -238,7 +238,7 @@ export const SECTIONS_CH1_2: SectionContent[] = [
     id: "1.7",
     chapter: 1,
     moduleId: "gases-ktg",
-    title: "Real Gases: Z, van der Waals, Redlich–Kwong & Virial",
+    title: "Real Gases: Z, van der Waals & Redlich–Kwong",
     coreIdea:
       "Real gases deviate from ideality because molecules have finite volume (raising P via V − nb) and attract each other (lowering P via an²/V²); Z = P V̄/(RT) quantifies the sign of net deviation.",
     keyBullets: [
@@ -247,7 +247,6 @@ export const SECTIONS_CH1_2: SectionContent[] = [
       "Z > 1 (high P): short-range repulsive forces / finite molecular volume dominate → gas is HARDER to compress than ideal.",
       "van der Waals equation: (P + an²/V²)(V − nb) = nRT. 'a' measures intermolecular attraction strength (correlates roughly with boiling point); 'b' measures effective excluded volume (~molecular size).",
       "Redlich–Kwong equation: P = RT/(V̄ − B) − A / [√T V̄(V̄ + B)]. More accurate than vdW across wider T and P.",
-      "Virial equations: Z = 1 + B/V̄ + C/V̄² + ... or Z = 1 + B'P + C'P² + ... (B, B' describe pairwise interactions; empirical curve fit with no direct molecular picture).",
     ],
     equations: [
       {
@@ -256,13 +255,12 @@ export const SECTIONS_CH1_2: SectionContent[] = [
         eqNumber: "Eq. 1.7–1.12",
         latex:
           "Z = \\frac{P\\bar{V}}{RT} \\qquad \\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT \\qquad P = \\frac{RT}{\\bar{V}-B} - \\frac{A}{\\sqrt{T}\\,\\bar{V}(\\bar{V}+B)}",
-        whenToUse: "High pressures (>10 atm) or near condensation; choose ideal vs vdW vs RK vs virial Z = 1 + B/V̄ + ...",
+        whenToUse: "High pressures (>10 atm) or near condensation; choose ideal vs vdW vs Redlich–Kwong.",
         variables: [
           { symbol: "Z", meaning: "Compressibility factor (1 for ideal)", unit: "dimensionless" },
           { symbol: "a", meaning: "vdW attraction constant", unit: "atm L² mol⁻²" },
           { symbol: "b", meaning: "vdW excluded volume constant", unit: "L mol⁻¹" },
           { symbol: "A, B", meaning: "Redlich–Kwong constants", unit: "L² atm mol⁻² K⁰·⁵, L mol⁻¹" },
-          { symbol: "B (virial)", meaning: "Second virial coefficient (pair interactions)", unit: "L mol⁻¹" },
         ],
         pitfall: "In vdW, you ADD an²/V² to measured P and SUBTRACT nb from V—never reverse those signs!",
       },
@@ -296,24 +294,13 @@ export const SECTIONS_CH1_2: SectionContent[] = [
         ],
         answer: "Ideal: 208.3 atm; vdW: 106.9 atm; RK: 104.5 atm (best)",
       },
-      {
-        id: "ex-1.3",
-        label: "Example 1.3",
-        title: "Virial molar volume of CH₄ at 300 K, 100 atm",
-        given: "B = −0.042 L mol⁻¹.",
-        steps: [
-          "Truncate Z ≈ 1 + B/V̄ ≈ 1 + BP/(RT) = 1 + (−0.042)(100)/[(0.08206)(300)] = 0.83.",
-          "V̄ = ZRT/P = (0.83)(0.08206)(300)/100 = 0.20 L mol⁻¹ (ideal would be 0.25 L mol⁻¹).",
-        ],
-        answer: "Z = 0.83, V̄ = 0.20 L mol⁻¹ (attractions make CH₄ more compressible)",
-      },
     ],
     checkpoints: [
       {
         id: "cp-1.7-1",
         question: "If Z < 1 for a real gas at 100 atm, are attractive or repulsive forces dominating?",
         answer: "Attractive forces dominate (Z < 1 means V̄ < V̄_ideal, easier to compress).",
-        whyItMatters: "Core interpretation of Figure 1.6 and Example 1.3.",
+        whyItMatters: "Core interpretation of Figure 1.6 and compressibility deviations.",
       },
     ],
     simulatorId: "gas-vdw",

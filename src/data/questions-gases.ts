@@ -216,27 +216,6 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     ],
   },
   {
-    id: "g-conc-virial",
-    moduleId: "gases-ktg",
-    sectionId: "1.7",
-    source: "Practice Exercise",
-    kind: "conceptual",
-    difficulty: 2,
-    title: "van der Waals vs Virial Equation Trade-Off",
-    prompt:
-      "How does the virial equation of state ($Z = 1 + B/\\bar{V} + C/\\bar{V}^2 + \\dots$) compare conceptually to the van der Waals equation?",
-    options: [
-      "Virial fits real $P$–$V$–$T$ data accurately via empirical coefficients ($B$ for pairs, $C$ for triplets) without direct molecular size/force parameters, whereas vdW is approximate but physically intuitive",
-      "Virial gives exact molecular radii directly, whereas vdW is purely an empirical polynomial",
-      "Virial only holds when $Z = 1$ at all pressures",
-      "The second virial coefficient $B$ is always positive for every gas at every temperature",
-    ],
-    correctIndex: 0,
-    fullSolution: [
-      "Section 1.7 contrasts them directly: vdW gives molecular insight ($a, b$) approximately; virial fits experimental $P$–$V$–$T$ curves accurately via pair/triplet series coefficients.",
-    ],
-  },
-  {
     id: "g-multi-1",
     moduleId: "gases-ktg",
     sectionId: "1.7",
