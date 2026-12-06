@@ -2,6 +2,17 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import { ArrowDownLeft, Check, Copy, Delete, Plus, X } from "lucide-react";
+import {
+  applyTemplateAction,
+  deleteAtCursor,
+  emptyCursor,
+  MathCursor,
+  MathExpressionInput,
+  MathNode,
+  nodesToEvalString,
+  parsePlainTextToNodes,
+  TemplateAction,
+} from "@/components/MathExpressionInput";
 
 type CalcValue = number | number[];
 
@@ -50,23 +61,34 @@ const BUILTIN_FUNCS = new Set([
 
 const PCHEM_CONSTANTS = [
   { label: "R = 8.314", expr: "R = 8.314", val: "8.314", hint: "J K⁻¹ mol⁻¹" },
-  { label: "R_L = 0.08206", expr: "R = 0.08206", val: "0.08206", hint: "L atm K⁻¹ mol⁻¹" },
+  { label: "R_L = 0.08206", expr: "R_L = 0.08206", val: "0.08206", hint: "L atm K⁻¹ mol⁻¹" },
   { label: "F = 96485", expr: "F = 96485", val: "96485", hint: "C mol⁻¹" },
-  { label: "V_T = 0.0257", expr: "V = 0.0257", val: "0.0257", hint: "RT/F at 298 K" },
-  { label: "k_B = 1.381e-23", expr: "kB = 1.381e-23", val: "1.381e-23", hint: "J K⁻¹" },
-  { label: "N_A = 6.022e23", expr: "NA = 6.022e23", val: "6.022e23", hint: "mol⁻¹" },
+  { label: "V_T = 0.0257", expr: "V_T = 0.0257", val: "0.0257", hint: "RT/F at 298 K" },
+  { label: "k_B = 1.381e-23", expr: "k_B = 1.381e-23", val: "1.381e-23", hint: "J K⁻¹" },
+  { label: "N_A = 6.022e23", expr: "N_A = 6.022e23", val: "6.022e23", hint: "mol⁻¹" },
   { label: "h = 6.626e-34", expr: "h = 6.626e-34", val: "6.626e-34", hint: "J s" },
   { label: "101.3", expr: "101.3", val: "101.3", hint: "J per L·atm" },
   { label: "4.184", expr: "4.184", val: "4.184", hint: "J per cal" },
   { label: "273.15", expr: "273.15", val: "273.15", hint: "°C → K" },
 ];
 
-function tokenize(raw: string): Token[] {
+const BUILTIN_WORDS = [...BUILTIN_FUNCS, "pi", "theta", "ans"].sort(
+  (a, b) => b.length - a.length
+);
+
+function tokenize(raw: string, knownIds: Set<string> = new Set()): Token[] {
   const s = raw
     .replace(/×/g, "*")
+    .replace(/·/g, "*")
     .replace(/÷/g, "/")
     .replace(/−/g, "-")
-    .replace(/π/g, "pi");
+    .replace(/π/g, "pi")
+    .replace(/θ/g, "theta");
+
+  // Sort user multi-letter identifiers longest-first so defined names like E0 or kB stay intact
+  const knownList = [...knownIds]
+    .filter((k) => k.length > 1)
+    .sort((a, b) => b.length - a.length);
 
   const tokens: Token[] = [];
   let i = 0;
@@ -86,12 +108,40 @@ function tokenize(raw: string): Token[] {
       continue;
     }
     if (/[a-zA-Z_]/.test(ch)) {
-      const match = s.slice(i).match(/^[a-zA-Z_][a-zA-Z0-9_]*/);
-      if (match) {
-        tokens.push({ type: "id", value: match[0] });
-        i += match[0].length;
+      const rest = s.slice(i);
+
+      // 1. Subscripted variable like V_c, k_1, k_B stays a single identifier
+      const subMatch = rest.match(/^[a-zA-Z]_[a-zA-Z0-9]+/);
+      if (subMatch) {
+        tokens.push({ type: "id", value: subMatch[0] });
+        i += subMatch[0].length;
         continue;
       }
+
+      // 2. Exact match against multi-char user-defined variables / functions / params
+      const exactKnown = knownList.find((k) => rest.startsWith(k));
+      if (exactKnown) {
+        tokens.push({ type: "id", value: exactKnown });
+        i += exactKnown.length;
+        continue;
+      }
+
+      // 3. Case-insensitive match against built-in function/constant names (sqrt, sin, pi, ans...)
+      const lowerRest = rest.toLowerCase();
+      const builtinMatch = BUILTIN_WORDS.find((w) => lowerRest.startsWith(w));
+      if (builtinMatch) {
+        tokens.push({ type: "id", value: rest.slice(0, builtinMatch.length) });
+        i += builtinMatch.length;
+        continue;
+      }
+
+      // 4. Single-letter variable (allows nRT -> n * R * T like desmos.com/scientific)
+      if (/[a-zA-Z]/.test(ch)) {
+        tokens.push({ type: "id", value: ch });
+        i++;
+        continue;
+      }
+      throw new Error("Unexpected underscore");
     }
     if (ch === "(" || ch === ")") {
       tokens.push({ type: "paren", value: ch });
@@ -444,12 +494,15 @@ function formatCalcValue(val: CalcValue): string {
 
 interface ExprRow {
   id: number;
-  text: string;
+  nodes: MathNode[];
+  cursor: MathCursor;
 }
 
 interface EvaluatedRow {
   id: number;
-  text: string;
+  nodes: MathNode[];
+  cursor: MathCursor;
+  evalText: string;
   kind: "empty" | "value" | "var" | "func" | "error";
   display?: string;
   numericValue?: number;
@@ -468,22 +521,36 @@ export function ScientificCalculator({
   canInsert = false,
   compact = false,
 }: ScientificCalculatorProps) {
-  const [rows, setRows] = useState<ExprRow[]>([{ id: 1, text: "" }]);
+  const [rows, setRows] = useState<ExprRow[]>([
+    { id: 1, nodes: [], cursor: emptyCursor() },
+  ]);
   const [activeId, setActiveId] = useState<number>(1);
   const [nextId, setNextId] = useState<number>(2);
   const [degMode, setDegMode] = useState(false);
   const [panelTab, setPanelTab] = useState<"main" | "abc" | "func" | "const">("main");
   const [copiedId, setCopiedId] = useState<number | null>(null);
-  const inputRefs = useRef<Record<number, HTMLInputElement | null>>({});
+  const inputRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
   // Evaluate all rows top-to-bottom dynamically (Desmos reactive worksheet model!)
   const evaluatedRows: EvaluatedRow[] = useMemo(() => {
     const env: Env = { vars: {}, funcs: {}, ans: null, degMode };
     return rows.map((row) => {
-      const trimmed = row.text.trim();
+      const evalText = nodesToEvalString(row.nodes);
+      const trimmed = evalText.trim();
       if (!trimmed) {
-        return { id: row.id, text: row.text, kind: "empty" };
+        return {
+          id: row.id,
+          nodes: row.nodes,
+          cursor: row.cursor,
+          evalText,
+          kind: "empty",
+        };
       }
+
+      const knownIds = new Set([
+        ...Object.keys(env.vars),
+        ...Object.keys(env.funcs),
+      ]);
 
       try {
         const eqIdx = trimmed.indexOf("=");
@@ -501,11 +568,14 @@ export function ScientificCalculator({
               .map((p) => p.trim())
               .filter(Boolean);
             if (params.length === 0) throw new Error("Need parameter");
-            const bodyTokens = tokenize(rhs);
+            const bodyKnown = new Set([...knownIds, ...params]);
+            const bodyTokens = tokenize(rhs, bodyKnown);
             env.funcs[fnName] = { params, bodyTokens };
             return {
               id: row.id,
-              text: row.text,
+              nodes: row.nodes,
+              cursor: row.cursor,
+              evalText,
               kind: "func",
               display: `${fnName}(${params.join(", ")})`,
             };
@@ -518,12 +588,14 @@ export function ScientificCalculator({
             if (varName.toLowerCase() === "pi" || varName.toLowerCase() === "ans") {
               throw new Error("Reserved");
             }
-            const val = evalTokens(tokenize(rhs), env);
+            const val = evalTokens(tokenize(rhs, knownIds), env);
             env.vars[varName] = val;
             env.ans = val;
             return {
               id: row.id,
-              text: row.text,
+              nodes: row.nodes,
+              cursor: row.cursor,
+              evalText,
               kind: "var",
               display: formatCalcValue(val),
               numericValue: typeof val === "number" ? val : undefined,
@@ -532,35 +604,55 @@ export function ScientificCalculator({
           throw new Error("Invalid assignment");
         }
 
-        const val = evalTokens(tokenize(trimmed), env);
+        const val = evalTokens(tokenize(trimmed, knownIds), env);
         env.ans = val;
         return {
           id: row.id,
-          text: row.text,
+          nodes: row.nodes,
+          cursor: row.cursor,
+          evalText,
           kind: "value",
           display: formatCalcValue(val),
           numericValue: typeof val === "number" ? val : undefined,
         };
       } catch {
-        return { id: row.id, text: row.text, kind: "error" };
+        return {
+          id: row.id,
+          nodes: row.nodes,
+          cursor: row.cursor,
+          evalText,
+          kind: "error",
+        };
       }
     });
   }, [rows, degMode]);
 
-  const updateRowText = (id: number, text: string) => {
-    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, text } : r)));
+  const updateRowExpr = (id: number, nodes: MathNode[], cursor: MathCursor) => {
+    setRows((prev) =>
+      prev.map((r) => (r.id === id ? { ...r, nodes, cursor } : r))
+    );
   };
 
-  const appendToActive = (snippet: string) => {
+  const applyToActive = (action: TemplateAction) => {
     setRows((prev) =>
-      prev.map((r) => (r.id === activeId ? { ...r, text: r.text + snippet } : r))
+      prev.map((r) => {
+        if (r.id !== activeId) return r;
+        const res = applyTemplateAction(r.nodes, r.cursor, action);
+        return { ...r, nodes: res.nodes, cursor: res.cursor };
+      })
     );
     inputRefs.current[activeId]?.focus();
   };
 
+  const appendText = (text: string) => applyToActive({ kind: "text", text });
+
   const handleBackspace = () => {
     setRows((prev) =>
-      prev.map((r) => (r.id === activeId ? { ...r, text: r.text.slice(0, -1) } : r))
+      prev.map((r) => {
+        if (r.id !== activeId) return r;
+        const res = deleteAtCursor(r.nodes, r.cursor);
+        return { ...r, nodes: res.nodes, cursor: res.cursor };
+      })
     );
     inputRefs.current[activeId]?.focus();
   };
@@ -569,11 +661,12 @@ export function ScientificCalculator({
     const newId = nextId;
     setNextId((n) => n + 1);
     setRows((prev) => {
-      if (afterId === undefined) return [...prev, { id: newId, text: "" }];
+      const blank: ExprRow = { id: newId, nodes: [], cursor: emptyCursor() };
+      if (afterId === undefined) return [...prev, blank];
       const idx = prev.findIndex((r) => r.id === afterId);
-      if (idx === -1) return [...prev, { id: newId, text: "" }];
+      if (idx === -1) return [...prev, blank];
       const copy = [...prev];
-      copy.splice(idx + 1, 0, { id: newId, text: "" });
+      copy.splice(idx + 1, 0, blank);
       return copy;
     });
     setActiveId(newId);
@@ -582,7 +675,9 @@ export function ScientificCalculator({
 
   const removeRow = (id: number) => {
     setRows((prev) => {
-      if (prev.length === 1) return [{ id: prev[0].id, text: "" }];
+      if (prev.length === 1) {
+        return [{ id: prev[0].id, nodes: [], cursor: emptyCursor() }];
+      }
       const next = prev.filter((r) => r.id !== id);
       if (activeId === id && next.length > 0) {
         setActiveId(next[next.length - 1].id);
@@ -597,7 +692,21 @@ export function ScientificCalculator({
     setTimeout(() => setCopiedId((c) => (c === id ? null : c)), 1400);
   };
 
-  const activeRowText = rows.find((r) => r.id === activeId)?.text ?? "";
+  const insertPChemConstant = (expr: string, val: string) => {
+    setRows((prev) =>
+      prev.map((r) => {
+        if (r.id !== activeId) return r;
+        const isEmpty = nodesToEvalString(r.nodes).trim() === "";
+        if (isEmpty) {
+          const parsed = parsePlainTextToNodes(expr);
+          return { ...r, nodes: parsed, cursor: { path: [], offset: parsed.length } };
+        }
+        const res = applyTemplateAction(r.nodes, r.cursor, { kind: "text", text: val });
+        return { ...r, nodes: res.nodes, cursor: res.cursor };
+      })
+    );
+    inputRefs.current[activeId]?.focus();
+  };
 
   return (
     <div className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] shadow-sm overflow-hidden w-full text-[var(--ink)]">
@@ -642,7 +751,7 @@ export function ScientificCalculator({
       {/* Multi-line Expression Worksheet */}
       <div
         className={`${
-          compact ? "max-h-44" : "max-h-56"
+          compact ? "max-h-48" : "max-h-60"
         } overflow-y-auto divide-y divide-[var(--border)] bg-[var(--plot-bg)]`}
       >
         {evaluatedRows.map((row, idx) => {
@@ -650,7 +759,10 @@ export function ScientificCalculator({
           return (
             <div
               key={row.id}
-              onClick={() => setActiveId(row.id)}
+              onClick={() => {
+                setActiveId(row.id);
+                inputRefs.current[row.id]?.focus();
+              }}
               className={`px-2.5 py-1.5 transition ${
                 isFocused ? "bg-[var(--surface)] border-l-2 border-l-[var(--accent)]" : ""
               }`}
@@ -659,35 +771,32 @@ export function ScientificCalculator({
                 <span className="text-[10px] font-mono text-[var(--muted)] w-4 shrink-0 select-none">
                   {idx + 1}
                 </span>
-                <input
-                  ref={(el) => {
+                <MathExpressionInput
+                  inputRef={(el) => {
                     inputRefs.current[row.id] = el;
                   }}
-                  type="text"
-                  value={row.text}
+                  nodes={row.nodes}
+                  cursor={row.cursor}
+                  focused={isFocused}
                   onFocus={() => setActiveId(row.id)}
-                  onChange={(e) => updateRowText(row.id, e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      addRowAfter(row.id);
-                    }
-                  }}
+                  onChange={(nextNodes, nextCursor) =>
+                    updateRowExpr(row.id, nextNodes, nextCursor)
+                  }
+                  onEnter={() => addRowAfter(row.id)}
                   placeholder={
                     idx === 0
-                      ? "Try: T=298, f(x)=x^2, or 8.314*298*ln(3)"
+                      ? "Try: /, ^, sqrt, nRT, or f(x)=x^2"
                       : "Expression, variable, or f(x)..."
                   }
-                  className="flex-1 min-w-0 bg-transparent font-mono text-xs sm:text-sm text-[var(--ink)] placeholder:text-[var(--muted)]/55 focus:outline-none"
                 />
-                {rows.length > 1 || row.text ? (
+                {rows.length > 1 || row.nodes.length > 0 ? (
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       removeRow(row.id);
                     }}
-                    className="p-0.5 text-[var(--muted)] hover:text-[var(--err)] cursor-pointer"
+                    className="p-0.5 text-[var(--muted)] hover:text-[var(--err)] cursor-pointer shrink-0"
                     title="Delete line"
                   >
                     <X className="w-3 h-3" />
@@ -768,7 +877,7 @@ export function ScientificCalculator({
         <button
           type="button"
           onClick={() => {
-            setRows([{ id: 1, text: "" }]);
+            setRows([{ id: 1, nodes: [], cursor: emptyCursor() }]);
             setActiveId(1);
             setNextId(2);
           }}
@@ -778,137 +887,144 @@ export function ScientificCalculator({
         </button>
       </div>
 
-      {/* Keypad Content */}
-      {panelTab === "const" ? (
-        <div className="p-2 grid grid-cols-2 gap-1.5 bg-[var(--surface-alt)] max-h-52 overflow-y-auto">
-          {PCHEM_CONSTANTS.map((c) => (
-            <button
-              key={c.label}
-              type="button"
-              onClick={() =>
-                appendToActive(activeRowText.trim() === "" ? c.expr : c.val)
-              }
-              className="text-left rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] px-2 py-1.5 cursor-pointer"
-            >
-              <div className="text-[11px] font-mono font-semibold text-[var(--accent)]">
-                {c.label}
+      {/* Keypad Content (preserve input focus on mouseDown) */}
+      <div onMouseDown={(e) => e.preventDefault()}>
+        {panelTab === "const" ? (
+          <div className="p-2 grid grid-cols-2 gap-1.5 bg-[var(--surface-alt)] max-h-52 overflow-y-auto">
+            {PCHEM_CONSTANTS.map((c) => (
+              <button
+                key={c.label}
+                type="button"
+                onClick={() => insertPChemConstant(c.expr, c.val)}
+                className="text-left rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] px-2 py-1.5 cursor-pointer"
+              >
+                <div className="text-[11px] font-mono font-semibold text-[var(--accent)]">
+                  {c.label}
+                </div>
+                <div className="text-[10px] text-[var(--muted)]">{c.hint}</div>
+              </button>
+            ))}
+          </div>
+        ) : panelTab === "abc" ? (
+          <div className="p-2 space-y-1.5 bg-[var(--surface-alt)] text-xs font-mono">
+            {[
+              ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+              ["a", "s", "d", "f", "g", "h", "j", "k", "l", "="],
+              ["z", "x", "c", "v", "b", "n", "m", "(", ")", ","],
+            ].map((rowKeys, rIdx) => (
+              <div key={rIdx} className="grid grid-cols-10 gap-1">
+                {rowKeys.map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => appendText(k)}
+                    className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] cursor-pointer"
+                  >
+                    {k}
+                  </button>
+                ))}
               </div>
-              <div className="text-[10px] text-[var(--muted)]">{c.hint}</div>
-            </button>
-          ))}
-        </div>
-      ) : panelTab === "abc" ? (
-        <div className="p-2 space-y-1.5 bg-[var(--surface-alt)] text-xs font-mono">
-          {[
-            ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
-            ["a", "s", "d", "f", "g", "h", "j", "k", "l", "="],
-            ["z", "x", "c", "v", "b", "n", "m", "(", ")", ","],
-          ].map((rowKeys, rIdx) => (
-            <div key={rIdx} className="grid grid-cols-10 gap-1">
-              {rowKeys.map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => appendToActive(k)}
-                  className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] cursor-pointer"
-                >
-                  {k}
-                </button>
-              ))}
+            ))}
+            <div className="grid grid-cols-6 gap-1">
+              <button type="button" onClick={() => appendText("[")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] cursor-pointer">[</button>
+              <button type="button" onClick={() => appendText("]")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] cursor-pointer">]</button>
+              <button type="button" onClick={() => applyToActive({ kind: "sub" })} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] cursor-pointer" title="Subscript">aₙ</button>
+              <button type="button" onClick={() => appendText(" ")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] cursor-pointer">space</button>
+              <button type="button" onClick={handleBackspace} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center cursor-pointer">
+                <Delete className="w-3.5 h-3.5" />
+              </button>
+              <button type="button" onClick={() => addRowAfter(activeId)} className="py-1.5 rounded bg-[var(--accent)] text-white font-semibold cursor-pointer">
+                ↵
+              </button>
             </div>
-          ))}
-          <div className="grid grid-cols-5 gap-1">
-            <button type="button" onClick={() => appendToActive("[")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] cursor-pointer">[</button>
-            <button type="button" onClick={() => appendToActive("]")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] cursor-pointer">]</button>
-            <button type="button" onClick={() => appendToActive(" ")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] cursor-pointer">space</button>
-            <button type="button" onClick={handleBackspace} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center cursor-pointer">
+          </div>
+        ) : panelTab === "func" ? (
+          <div className="p-2 grid grid-cols-4 gap-1.5 bg-[var(--surface-alt)] text-xs font-mono">
+            {(
+              [
+                [{ kind: "text", text: "sin(" }, "sin"],
+                [{ kind: "text", text: "cos(" }, "cos"],
+                [{ kind: "text", text: "tan(" }, "tan"],
+                [{ kind: "text", text: "ln(" }, "ln"],
+                [{ kind: "text", text: "asin(" }, "sin⁻¹"],
+                [{ kind: "text", text: "acos(" }, "cos⁻¹"],
+                [{ kind: "text", text: "atan(" }, "tan⁻¹"],
+                [{ kind: "text", text: "log(" }, "log₁₀"],
+                [{ kind: "exp_e" }, "eˣ"],
+                [{ kind: "pow10" }, "10ˣ"],
+                [{ kind: "sqrt" }, "√"],
+                [{ kind: "nthroot" }, "ⁿ√"],
+                [{ kind: "abs" }, "|x|"],
+                [{ kind: "frac" }, "a/b"],
+                [{ kind: "sub" }, "aₙ"],
+                [{ kind: "text", text: "θ" }, "θ"],
+                [{ kind: "text", text: "mean(" }, "mean"],
+                [{ kind: "text", text: "stdev(" }, "stdev"],
+                [{ kind: "text", text: "total(" }, "total"],
+                [{ kind: "text", text: "nCr(" }, "nCr"],
+                [{ kind: "text", text: "nPr(" }, "nPr"],
+                [{ kind: "text", text: "!" }, "n!"],
+                [{ kind: "text", text: "π" }, "π"],
+                [{ kind: "text", text: "ans" }, "ans"],
+              ] as Array<[TemplateAction, string]>
+            ).map(([action, label]) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => applyToActive(action)}
+                className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] cursor-pointer"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="p-2 grid grid-cols-6 gap-1.5 bg-[var(--surface-alt)] text-xs font-mono">
+            <button type="button" onClick={() => applyToActive({ kind: "sq" })} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">a²</button>
+            <button type="button" onClick={() => applyToActive({ kind: "sup" })} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">aᵇ</button>
+            <button type="button" onClick={() => appendText("7")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">7</button>
+            <button type="button" onClick={() => appendText("8")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">8</button>
+            <button type="button" onClick={() => appendText("9")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">9</button>
+            <button type="button" onClick={() => applyToActive({ kind: "frac" })} title="Fraction (a/b)" className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">÷</button>
+
+            <button type="button" onClick={() => applyToActive({ kind: "sqrt" })} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">√</button>
+            <button type="button" onClick={() => appendText("ln(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">ln</button>
+            <button type="button" onClick={() => appendText("4")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">4</button>
+            <button type="button" onClick={() => appendText("5")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">5</button>
+            <button type="button" onClick={() => appendText("6")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">6</button>
+            <button type="button" onClick={() => appendText("*")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">×</button>
+
+            <button type="button" onClick={() => appendText("log(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">log</button>
+            <button type="button" onClick={() => applyToActive({ kind: "sci10" })} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">×10ⁿ</button>
+            <button type="button" onClick={() => appendText("1")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">1</button>
+            <button type="button" onClick={() => appendText("2")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">2</button>
+            <button type="button" onClick={() => appendText("3")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">3</button>
+            <button type="button" onClick={() => appendText("-")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">−</button>
+
+            <button type="button" onClick={() => appendText("(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">(</button>
+            <button type="button" onClick={() => appendText(")")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">)</button>
+            <button type="button" onClick={() => appendText("0")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">0</button>
+            <button type="button" onClick={() => appendText(".")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">.</button>
+            <button type="button" onClick={() => appendText("ans")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-[11px] cursor-pointer">ans</button>
+            <button type="button" onClick={() => appendText("+")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">+</button>
+
+            <button type="button" onClick={() => appendText("=")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">=</button>
+            <button type="button" onClick={() => appendText("%")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">%</button>
+            <button type="button" onClick={() => applyToActive({ kind: "exp_e" })} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">eˣ</button>
+            <button type="button" onClick={handleBackspace} title="Backspace" className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] flex items-center justify-center cursor-pointer">
               <Delete className="w-3.5 h-3.5" />
             </button>
-            <button type="button" onClick={() => addRowAfter(activeId)} className="py-1.5 rounded bg-[var(--accent)] text-white font-semibold cursor-pointer">
-              ↵
+            <button
+              type="button"
+              onClick={() => addRowAfter(activeId)}
+              className="col-span-2 py-1.5 rounded bg-[var(--accent)] hover:opacity-90 text-white font-semibold flex items-center justify-center gap-1 cursor-pointer"
+            >
+              <ArrowDownLeft className="w-3.5 h-3.5" />
+              New Line
             </button>
           </div>
-        </div>
-      ) : panelTab === "func" ? (
-        <div className="p-2 grid grid-cols-4 gap-1.5 bg-[var(--surface-alt)] text-xs font-mono">
-          {[
-            ["sin(", "sin"],
-            ["cos(", "cos"],
-            ["tan(", "tan"],
-            ["ln(", "ln"],
-            ["asin(", "sin⁻¹"],
-            ["acos(", "cos⁻¹"],
-            ["atan(", "tan⁻¹"],
-            ["log(", "log₁₀"],
-            ["exp(", "eˣ"],
-            ["10^(", "10ˣ"],
-            ["sqrt(", "√"],
-            ["abs(", "|x|"],
-            ["mean(", "mean"],
-            ["stdev(", "stdev"],
-            ["total(", "total"],
-            ["nCr(", "nCr"],
-            ["nPr(", "nPr"],
-            ["!", "n!"],
-            ["pi", "π"],
-            ["ans", "ans"],
-          ].map(([tok, label]) => (
-            <button
-              key={label}
-              type="button"
-              onClick={() => appendToActive(tok)}
-              className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-[var(--ink)] cursor-pointer"
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <div className="p-2 grid grid-cols-6 gap-1.5 bg-[var(--surface-alt)] text-xs font-mono">
-          <button type="button" onClick={() => appendToActive("^2")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">a²</button>
-          <button type="button" onClick={() => appendToActive("^(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">aᵇ</button>
-          <button type="button" onClick={() => appendToActive("7")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">7</button>
-          <button type="button" onClick={() => appendToActive("8")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">8</button>
-          <button type="button" onClick={() => appendToActive("9")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">9</button>
-          <button type="button" onClick={() => appendToActive("/")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">÷</button>
-
-          <button type="button" onClick={() => appendToActive("sqrt(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">√</button>
-          <button type="button" onClick={() => appendToActive("ln(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">ln</button>
-          <button type="button" onClick={() => appendToActive("4")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">4</button>
-          <button type="button" onClick={() => appendToActive("5")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">5</button>
-          <button type="button" onClick={() => appendToActive("6")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">6</button>
-          <button type="button" onClick={() => appendToActive("*")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">×</button>
-
-          <button type="button" onClick={() => appendToActive("log(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">log</button>
-          <button type="button" onClick={() => appendToActive(/[0-9.]$/.test(activeRowText) ? "e" : "10^(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">×10ⁿ</button>
-          <button type="button" onClick={() => appendToActive("1")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">1</button>
-          <button type="button" onClick={() => appendToActive("2")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">2</button>
-          <button type="button" onClick={() => appendToActive("3")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">3</button>
-          <button type="button" onClick={() => appendToActive("-")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">−</button>
-
-          <button type="button" onClick={() => appendToActive("(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">(</button>
-          <button type="button" onClick={() => appendToActive(")")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">)</button>
-          <button type="button" onClick={() => appendToActive("0")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">0</button>
-          <button type="button" onClick={() => appendToActive(".")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">.</button>
-          <button type="button" onClick={() => appendToActive("ans")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] text-[11px] cursor-pointer">ans</button>
-          <button type="button" onClick={() => appendToActive("+")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">+</button>
-
-          <button type="button" onClick={() => appendToActive("=")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] font-semibold cursor-pointer">=</button>
-          <button type="button" onClick={() => appendToActive("%")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">%</button>
-          <button type="button" onClick={() => appendToActive("exp(")} className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] cursor-pointer">eˣ</button>
-          <button type="button" onClick={handleBackspace} title="Backspace" className="py-1.5 rounded border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] flex items-center justify-center cursor-pointer">
-            <Delete className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => addRowAfter(activeId)}
-            className="col-span-2 py-1.5 rounded bg-[var(--accent)] hover:opacity-90 text-white font-semibold flex items-center justify-center gap-1 cursor-pointer"
-          >
-            <ArrowDownLeft className="w-3.5 h-3.5" />
-            New Line
-          </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
