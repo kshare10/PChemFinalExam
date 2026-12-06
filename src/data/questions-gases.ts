@@ -1,0 +1,451 @@
+import { QuestionItem } from "@/types/curriculum";
+
+export const QUESTIONS_GASES: QuestionItem[] = [
+  {
+    id: "g-trap-1",
+    moduleId: "gases-ktg",
+    sectionId: "1.2",
+    source: "Exam Trap",
+    kind: "trap",
+    difficulty: 1,
+    title: "Extensive vs Intensive Properties",
+    prompt:
+      "You combine two identical flasks of $\\text{N}_2$ gas, each at $P = 1.0\\text{ atm}$, $T = 300\\text{ K}$, and $V = 2.0\\text{ L}$. Which property DOES double in the combined system?",
+    options: [
+      "Internal energy $U$ and volume $V$",
+      "Pressure $P$ and molar volume $\\bar{V}$",
+      "Density $\\rho$ and temperature $T$",
+      "Molar mass $\\mathcal{M}$ and root-mean-square speed $v_{\\text{rms}}$",
+    ],
+    correctIndex: 0,
+    trapWarning: "Ratios of two extensive properties (like $\\rho = m/V$ and $\\bar{V} = V/n$) are always intensive!",
+    fullSolution: [
+      "Extensive properties scale with amount: mass, volume $V$, internal energy $U$, $H$, $S$, $G$.",
+      "Intensive properties do NOT scale: $T$, $P$, density $\\rho$, molar volume $\\bar{V}$, $\\mathcal{M}$, $v_{\\text{rms}}$.",
+    ],
+  },
+  {
+    id: "g-conc-open",
+    moduleId: "gases-ktg",
+    sectionId: "1.2",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Open vs Closed vs Isolated Systems",
+    prompt:
+      "A rigid, sealed steel cylinder containing gas sits in a $298\\text{ K}$ water bath so heat can cross the metal walls, though no gas escapes. How is this system classified?",
+    options: [
+      "Closed system (exchanges energy, not mass)",
+      "Open system (exchanges both mass and energy)",
+      "Isolated system (exchanges neither mass nor energy)",
+      "Adiabatic system (no heat exchange)",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Open = mass + energy; Closed = energy only (sealed piston or rigid conducting vessel); Isolated = neither mass nor energy.",
+    ],
+  },
+  {
+    id: "g-conc-zeroth",
+    moduleId: "gases-ktg",
+    sectionId: "1.3",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Zeroth Law & Isotherms",
+    prompt:
+      "What does the Zeroth Law of Thermodynamics establish operationally, and what curve traces all $(P, V)$ states of a gas in thermal equilibrium with a reference bath?",
+    options: [
+      "Thermal equilibrium is transitive (enabling thermometers); states at the same $T$ form an isotherm",
+      "Energy is conserved across boundaries; states at the same $T$ form an adiabat",
+      "Entropy of a crystal approaches zero at $0\\text{ K}$; states form an isobar",
+      "Total pressure equals the sum of partial pressures; states form an isochore",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "If A is in thermal equilibrium with B and B with C, then A is in thermal equilibrium with C (Zeroth Law). Plotting all $(P, V)$ pairs sharing that temperature yields an isotherm.",
+    ],
+  },
+  {
+    id: "g-trap-2",
+    moduleId: "gases-ktg",
+    sectionId: "1.4",
+    source: "Exam Trap",
+    kind: "trap",
+    difficulty: 1,
+    title: "Standard Pressure: 1 bar vs 1 atm",
+    prompt:
+      "Which pressure defines modern thermodynamic standard states ($\\Delta_f H^\\circ, \\Delta_f G^\\circ, S^\\circ$) vs normal boiling/freezing points?",
+    options: [
+      "Standard state = $1\\text{ bar}$ ($10^5\\text{ Pa}$); normal $T_b/T_f$ = $1\\text{ atm}$ ($1.01325\\times 10^5\\text{ Pa}$)",
+      "Standard state = $1\\text{ atm}$; normal $T_b/T_f$ = $1\\text{ bar}$",
+      "Both are defined at exactly $100\\text{ kPa}$",
+      "Both are defined at $760\\text{ Pa}$",
+    ],
+    correctIndex: 0,
+    trapWarning: "1 bar = 10⁵ Pa is slightly LESS than 1 atm = 1.01325 × 10⁵ Pa.",
+    fullSolution: [
+      "From Section 1.4: 1 bar = $10^5\\text{ Pa}$ defines thermodynamic standard states; 1 atm = $1.01325\\times 10^5\\text{ Pa} = 760\\text{ torr}$ defines normal melting and boiling points.",
+    ],
+  },
+  {
+    id: "g-conc-manom",
+    moduleId: "gases-ktg",
+    sectionId: "1.4",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Closed-Tube vs Open-Tube Manometers",
+    prompt:
+      "Which instrument is best suited for measuring a gas pressure BELOW atmospheric pressure ($P_{\\text{gas}} < P_{\\text{atm}}$) directly from mercury column height $h$?",
+    options: [
+      "A closed-tube manometer (vacuum above the closed arm gives $P_{\\text{gas}} = P_h$)",
+      "A barometer open at both ends",
+      "An open-tube manometer where $P_{\\text{gas}} = P_{\\text{atm}} + P_h$",
+      "A bomb calorimeter",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "From Figure 1.4: a closed-tube manometer is normally used for pressures lower than $P_{\\text{atm}}$, whereas an open-tube manometer is suited for $P_{\\text{gas}} \\ge P_{\\text{atm}}$.",
+    ],
+  },
+  {
+    id: "g-conc-ideal",
+    moduleId: "gases-ktg",
+    sectionId: "1.5",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Conditions for Ideal Gas Behavior",
+    prompt:
+      "Under which temperature and pressure regime do real gases most closely obey $PV = nRT$?",
+    options: [
+      "High temperature ($\\ge 25\\,^\\circ\\text{C}$) and low pressure ($\\le 10\\text{ atm}$)",
+      "Low temperature (near condensation) and high pressure ($> 200\\text{ atm}$)",
+      "At the critical point $(T_c, P_c)$",
+      "High pressure and high density so collisions are frequent",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "At low $P$, molecules are far apart (making finite volume $b$ and short-range repulsions negligible); at high $T$, kinetic energy overwhelms intermolecular attractions ($a$).",
+    ],
+  },
+  {
+    id: "g-num-1",
+    moduleId: "gases-ktg",
+    sectionId: "1.5",
+    source: "Textbook Example",
+    kind: "numerical",
+    difficulty: 2,
+    title: "Alveoli O₂ Moles (Example 1.1)",
+    prompt:
+      "An alveolus (sphere of radius $0.0050\\text{ cm}$) holds air at $1.0\\text{ atm}$ and $37\\,^\\circ\\text{C}$ containing $14\\text{ mol}\\%$ $\\text{O}_2$. How many moles of total air are inside one alveolus? (Use $R = 0.08206\\text{ L atm K}^{-1}\\text{ mol}^{-1}$, e.g. 2.0e-11).",
+    numericTarget: { value: 2.0e-11, tolerancePercent: 8, unit: "mol" },
+    hints: [
+      "Compute $V = \\frac{4}{3}\\pi r^3$ in $\\text{cm}^3$, then convert $1\\text{ L} = 1000\\text{ cm}^3$.",
+      "Convert $37\\,^\\circ\\text{C} + 273.15 = 310.15\\text{ K}$ and solve $n = PV/(RT)$.",
+    ],
+    fullSolution: [
+      "$V = \\frac{4}{3}\\pi (0.0050\\text{ cm})^3 = 5.24\\times 10^{-7}\\text{ cm}^3 = 5.24\\times 10^{-10}\\text{ L}$.",
+      "$n = \\frac{(1.0)(5.24\\times 10^{-10})}{(0.08206)(310.15)} = 2.06\\times 10^{-11}\\text{ mol}$ (Example 1.1 reports $2.0\\times 10^{-11}\\text{ mol}$).",
+    ],
+  },
+  {
+    id: "g-conc-dalton",
+    moduleId: "gases-ktg",
+    sectionId: "1.6",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Dalton's Law & Deep-Sea Helium Dilution",
+    prompt:
+      "Why do deep-sea divers replace nitrogen with helium in high-pressure breathing mixtures (in addition to lowering $\\text{O}_2$ percentage to keep $P_{\\text{O}_2} \\approx 0.2\\text{ atm}$)?",
+    options: [
+      "At $P_{\\text{N}_2} > 1\\text{ atm}$, $\\text{N}_2$ dissolves in blood causing nitrogen narcosis; He is inert and far less soluble",
+      "Helium raises the total pressure inside the tank via Dalton's law",
+      "Nitrogen reacts irreversibly with oxygen above $4\\text{ atm}$",
+      "Helium has a higher molar mass, slowing diffusion into the lungs",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "From Section 1.6: high $P_{\\text{N}_2}$ (> 1 atm) causes nitrogen narcosis; inert He has much lower blood solubility and produces no narcotic effect.",
+    ],
+  },
+  {
+    id: "g-trap-3",
+    moduleId: "gases-ktg",
+    sectionId: "1.7",
+    source: "Exam Trap",
+    kind: "trap",
+    difficulty: 2,
+    title: "Interpreting Compressibility Factor Z",
+    prompt:
+      "At $300\\text{ K}$ and $100\\text{ atm}$, $\\text{CH}_4$ has compressibility factor $Z = 0.83$, whereas $\\text{He}$ at $273\\text{ K}$ and $200\\text{ atm}$ has $Z > 1$. Which statement is true?",
+    options: [
+      "For $\\text{CH}_4$ ($Z < 1$), attractive forces dominate so it is MORE compressible than an ideal gas; for $\\text{He}$ ($Z > 1$), repulsive/volume effects dominate.",
+      "For $\\text{CH}_4$ ($Z < 1$), repulsive forces dominate so its molar volume is LARGER than ideal.",
+      "Every real gas always has $Z < 1$ at all pressures above $1\\text{ atm}$.",
+      "At $P \\to 0$, $Z$ approaches $0$ for real gases.",
+    ],
+    correctIndex: 0,
+    trapWarning: "Z < 1 means V̄ < V̄_ideal (easier to compress, attractions win). Z > 1 means harder to compress (repulsions/b win).",
+    fullSolution: [
+      "By definition $Z = P\\bar{V}/(RT) = \\bar{V}/\\bar{V}_{\\text{ideal}}$.",
+      "As $P \\to 0$, $Z \\to 1$. At moderate $P$, long-range attractions pull molecules closer ($Z < 1$); at very high $P$, short-range repulsions ($b$) dominate ($Z > 1$).",
+    ],
+  },
+  {
+    id: "g-conc-vdw-sign",
+    moduleId: "gases-ktg",
+    sectionId: "1.7",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Physical Meaning of van der Waals Corrections",
+    prompt:
+      "In the van der Waals equation $\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT$, why is $\\frac{an^2}{V^2}$ ADDED to the measured pressure $P$?",
+    options: [
+      "Intermolecular attractions slow molecules heading toward the wall, making measured $P$ lower than the ideal pressure $P + an^2/V^2$",
+      "Intermolecular attractions push molecules harder against the wall, raising $P$",
+      "Finite molecular volume reduces the pressure exerted on the wall",
+      "Both $a$ and $b$ represent long-range attractive interactions",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Both collision frequency and impact momentum are reduced by neighbor attractions proportional to $(n/V)^2$, so $P_{\\text{measured}} < P_{\\text{no attractions}} = P + an^2/V^2$ (Figure 1.7).",
+    ],
+  },
+  {
+    id: "g-conc-virial",
+    moduleId: "gases-ktg",
+    sectionId: "1.7",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "van der Waals vs Virial Equation Trade-Off",
+    prompt:
+      "How does the virial equation of state ($Z = 1 + B/\\bar{V} + C/\\bar{V}^2 + \\dots$) compare conceptually to the van der Waals equation?",
+    options: [
+      "Virial fits real $P$–$V$–$T$ data accurately via empirical coefficients ($B$ for pairs, $C$ for triplets) without direct molecular size/force parameters, whereas vdW is approximate but physically intuitive",
+      "Virial gives exact molecular radii directly, whereas vdW is purely an empirical polynomial",
+      "Virial only holds when $Z = 1$ at all pressures",
+      "The second virial coefficient $B$ is always positive for every gas at every temperature",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Section 1.7 contrasts them directly: vdW gives molecular insight ($a, b$) approximately; virial fits experimental $P$–$V$–$T$ curves accurately via pair/triplet series coefficients.",
+    ],
+  },
+  {
+    id: "g-multi-1",
+    moduleId: "gases-ktg",
+    sectionId: "1.7",
+    source: "Textbook Example",
+    kind: "multi-step",
+    difficulty: 3,
+    title: "van der Waals vs Ideal Pressure (Example 1.2)",
+    prompt:
+      "Ethane ($\\text{C}_2\\text{H}_6$, $a = 5.47\\text{ atm L}^2\\text{ mol}^{-2}$, $b = 0.0651\\text{ L mol}^{-1}$) has molar volume $\\bar{V} = 0.1379\\text{ L mol}^{-1}$ at $350\\text{ K}$. Compare ideal and van der Waals pressures.",
+    steps: [
+      {
+        prompt: "Step 1: Compute the ideal-gas pressure $P_{\\text{ideal}} = RT/\\bar{V}$ (in atm).",
+        hint: "Use $R = 0.08206\\text{ L atm K}^{-1}\\text{ mol}^{-1}$, $T = 350\\text{ K}$, $\\bar{V} = 0.1379\\text{ L mol}^{-1}$.",
+        numericTarget: { value: 208.3, tolerancePercent: 2, unit: "atm" },
+        explanation: "$P_{\\text{ideal}} = (0.08206)(350)/0.1379 = 208.3\\text{ atm}$.",
+      },
+      {
+        prompt: "Step 2: Now compute the van der Waals pressure $P = \\frac{RT}{\\bar{V}-b} - \\frac{a}{\\bar{V}^2}$ (in atm).",
+        hint: "First term: $28.721/(0.1379 - 0.0651)$; second term: $5.47/(0.1379)^2$.",
+        numericTarget: { value: 106.9, tolerancePercent: 3, unit: "atm" },
+        explanation: "$P = 394.5 - 287.6 = 106.9\\text{ atm}$ (much closer to experimental $98.69\\text{ atm}$).",
+      },
+    ],
+    fullSolution: [
+      "$P_{\\text{ideal}} = (0.08206)(350)/0.1379 = 208.3\\text{ atm}$.",
+      "$P_{\\text{vdW}} = \\frac{28.721}{0.1379 - 0.0651} - \\frac{5.47}{(0.1379)^2} = 394.5 - 287.6 = 106.9\\text{ atm}$.",
+    ],
+  },
+  {
+    id: "g-conc-2",
+    moduleId: "gases-ktg",
+    sectionId: "1.8",
+    source: "Exam Trap",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Critical Temperature & Liquefaction",
+    prompt:
+      "On Andrews's $P$–$V$ isotherms for $\\text{CO}_2$ ($T_c = 304.2\\text{ K}$), what happens if you compress $\\text{CO}_2$ at $320\\text{ K}$ to $500\\text{ atm}$?",
+    options: [
+      "It remains a single supercritical fluid phase—no liquid meniscus ever forms above $T_c$.",
+      "It condenses along a horizontal vapor-pressure plateau once $P > P_c$.",
+      "It freezes directly into solid dry ice because $P > 73\\text{ atm}$.",
+      "Its three van der Waals molar-volume roots all become real and distinct.",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Above $T_c$, thermal kinetic energy exceeds intermolecular attractions so condensation cannot occur regardless of pressure (single supercritical phase; cubic equation has 1 real root and 2 imaginary roots).",
+    ],
+  },
+  {
+    id: "g-conc-opal",
+    moduleId: "gases-ktg",
+    sectionId: "1.8",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Why Condensation Proves Nonideality",
+    prompt:
+      "Why are condensation and critical opalescence impossible for a strictly ideal gas, and what causes critical opalescence just below $T_c$?",
+    options: [
+      "Condensation requires attractive forces and finite molecular volume; critical opalescence comes from light scattering by huge density fluctuations near $T_c$",
+      "An ideal gas condenses only when $P > P_c$; opalescence is caused by chemical decomposition",
+      "Condensation happens when repulsive forces drop to zero; opalescence is fluorescence",
+      "Ideal gases have $\\bar{V}_c = 3b$, so they condense at $0\\text{ atm}$",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Without attractions no gas could ever condense, and without molecular volume no liquid could exist. Just below $T_c$, large density fluctuations scatter light (critical opalescence, Fig. 1.10).",
+    ],
+  },
+  {
+    id: "g-num-2",
+    moduleId: "gases-ktg",
+    sectionId: "1.8",
+    source: "Practice Exercise",
+    kind: "numerical",
+    difficulty: 2,
+    title: "van der Waals b from Critical Point",
+    prompt:
+      "Using $\\text{CO}_2$'s critical temperature $T_c = 304.2\\text{ K}$ and critical pressure $P_c = 73.0\\text{ atm}$, calculate the van der Waals constant $b$ (in $\\text{L mol}^{-1}$) from $b = RT_c/(8P_c)$.",
+    numericTarget: { value: 0.0427, tolerancePercent: 4, unit: "L/mol" },
+    hints: ["Use $R = 0.08206\\text{ L atm K}^{-1}\\text{ mol}^{-1}$, $T_c = 304.2\\text{ K}$, $P_c = 73.0\\text{ atm}$."],
+    fullSolution: [
+      "$b = \\frac{RT_c}{8P_c} = \\frac{(0.08206)(304.2)}{8(73.0)} = 0.0427\\text{ L mol}^{-1}$, matching Table 1.3!",
+    ],
+  },
+  {
+    id: "g-conc-ktg-model",
+    moduleId: "gases-ktg",
+    sectionId: "2.1",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Kinetic Theory Postulates & Real Deviations",
+    prompt:
+      "Which two postulates of the kinetic molecular model (Section 2.1) break down first when a gas is compressed to high pressure and cooled?",
+    options: [
+      "Negligible molecular volume (Postulate 2) and zero intermolecular attractions/repulsions (Postulate 5)",
+      "Constant random motion (Postulate 3) and molecular mass > 0 (Postulate 2)",
+      "Elastic wall collisions (Postulate 4) and large number of molecules (Postulate 1)",
+      "Conservation of momentum and equal probability along $x, y, z$",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "High pressure forces molecules close together (finite volume $b$ matters) and low temperature makes attractive forces ($a$) compete with kinetic energy.",
+    ],
+  },
+  {
+    id: "g-conc-pressure-v2",
+    moduleId: "gases-ktg",
+    sectionId: "2.2",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Why Kinetic Pressure Depends on v̄²",
+    prompt:
+      "In the kinetic derivation $P = \\frac{Nm\\overline{v^2}}{3V}$, why does pressure scale with the SQUARE of molecular speed ($\overline{v^2}$) rather than linearly with speed?",
+    options: [
+      "Doubling speed doubles BOTH the collision frequency with the wall ($v_x/2l$) AND the momentum transferred per collision ($2mv_x$)",
+      "Kinetic energy is defined with $\\frac{1}{3}$ instead of $\\frac{1}{2}$",
+      "Molecules only collide with the $yz$ wall along the $x$-axis",
+      "Volume $V = l^3$ cancels one factor of speed",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "As Section 2.2 explains: larger speed increases both how often molecules hit the wall ($\\propto v_x$) and how hard each rebound transfers momentum ($\\propto 2mv_x$), producing $v_x^2$.",
+    ],
+  },
+  {
+    id: "g-trap-4",
+    moduleId: "gases-ktg",
+    sectionId: "2.3",
+    source: "Exam Trap",
+    kind: "trap",
+    difficulty: 2,
+    title: "Kinetic Energy vs v_rms for Different Gases",
+    prompt:
+      "Flask A holds $1.0\\text{ mol}$ $\\text{He}$ ($4.00\\text{ g/mol}$) and Flask B holds $1.0\\text{ mol}$ $\\text{CH}_4$ ($16.0\\text{ g/mol}$), both at $300\\text{ K}$. Compare $\\bar{E}_{\\text{trans}}$ and $v_{\\text{rms}}$.",
+    options: [
+      "Same $\\bar{E}_{\\text{trans}} = \\frac{3}{2}k_B T$, while $v_{\\text{rms}}(\\text{He}) = 2\\,v_{\\text{rms}}(\\text{CH}_4)$",
+      "He has $4\\times$ higher $\\bar{E}_{\\text{trans}}$ and $4\\times$ higher $v_{\\text{rms}}$",
+      "Both have the same $v_{\\text{rms}}$, while $\\text{CH}_4$ has $4\\times$ higher $\\bar{E}_{\\text{trans}}$",
+      "Same $\\bar{E}_{\\text{trans}}$, while $v_{\\text{rms}}(\\text{He}) = 4\\,v_{\\text{rms}}(\\text{CH}_4)$",
+    ],
+    correctIndex: 0,
+    trapWarning: "Average translational kinetic energy depends ONLY on T (3/2 k_B T), NEVER on molar mass!",
+    fullSolution: [
+      "$\\bar{E}_{\\text{trans}} = \\frac{3}{2}k_B T$ depends solely on $T$, so both gases have identical average translational kinetic energy.",
+      "$v_{\\text{rms}} = \\sqrt{3RT/\\mathcal{M}}$ scales as $1/\\sqrt{\\mathcal{M}}$, so $\\sqrt{16/4} = 2\\times$ faster for He.",
+    ],
+  },
+  {
+    id: "g-num-3",
+    moduleId: "gases-ktg",
+    sectionId: "2.3",
+    source: "Practice Exercise",
+    kind: "numerical",
+    difficulty: 2,
+    title: "Calculate v_rms of N₂ at 298 K",
+    prompt:
+      "Calculate $v_{\\text{rms}}$ (in $\\text{m s}^{-1}$) for $\\text{N}_2$ ($\\mathcal{M} = 28.01\\text{ g mol}^{-1}$) at $298\\text{ K}$.",
+    numericTarget: { value: 515, tolerancePercent: 2, unit: "m/s" },
+    hints: [
+      "Convert $\\mathcal{M}$ from $\\text{g mol}^{-1}$ to $\\text{kg mol}^{-1}$ ($0.02801\\text{ kg mol}^{-1}$)!",
+      "Use $v_{\\text{rms}} = \\sqrt{3RT/\\mathcal{M}}$ with $R = 8.314\\text{ J K}^{-1}\\text{ mol}^{-1}$.",
+    ],
+    fullSolution: [
+      "$v_{\\text{rms}} = \\sqrt{\\frac{3(8.314)(298)}{0.02801}} = \\sqrt{265\\,374} = 515\\text{ m s}^{-1}$.",
+    ],
+  },
+  {
+    id: "g-conc-baro",
+    moduleId: "gases-ktg",
+    sectionId: "2.6",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Barometric Formula & Altitude Composition",
+    prompt:
+      "According to the isothermal barometric formula $P = P_0 e^{-g\\mathcal{M}h/RT}$, how do altitude $h$ and molar mass $\\mathcal{M}$ affect atmospheric pressure?",
+    options: [
+      "Pressure decays exponentially with altitude $h$, and heavier gases (larger $\\mathcal{M}$) decay faster with height than lighter gases",
+      "Pressure decreases linearly with $h$ at the same rate for all gases",
+      "Lighter gases settle closer to Earth's surface while heavier gases rise",
+      "Higher temperature $T$ causes pressure to drop faster with altitude",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Translational thermal kinetic energy competes with gravitational sedimentation. Larger $\\mathcal{M}$ makes $-g\\mathcal{M}h/RT$ more negative, so heavier gases thin out faster with $h$.",
+    ],
+  },
+  {
+    id: "g-num-4",
+    moduleId: "gases-ktg",
+    sectionId: "2.6",
+    source: "Textbook Example",
+    kind: "numerical",
+    difficulty: 2,
+    title: "Stratospheric O₂ Pressure (Example 2.3)",
+    prompt:
+      "At sea level ($25\\,^\\circ\\text{C}$), $P_0(\\text{O}_2) = 0.20\\text{ atm}$. Assuming constant $T = 298\\text{ K}$, use the barometric formula to estimate $P(\\text{O}_2)$ (in atm, e.g. 4.5e-3) at $h = 30\\text{ km}$. ($\\mathcal{M}_{\\text{O}_2} = 0.03200\\text{ kg mol}^{-1}$, $g = 9.81\\text{ m s}^{-2}$).",
+    numericTarget: { value: 0.0045, tolerancePercent: 5, unit: "atm" },
+    hints: [
+      "Convert $h = 30\\text{ km} = 30\\,000\\text{ m}$.",
+      "Compute exponent $-g\\mathcal{M}h/(RT) = -(9.81)(0.03200)(30\\,000)/[(8.314)(298)]$.",
+    ],
+    fullSolution: [
+      "Exponent $= -(9.81)(0.03200)(30\\,000)/[(8.314)(298)] = -3.797$.",
+      "$P = 0.20\\,e^{-3.797} = 4.49\\times 10^{-3}\\text{ atm}$.",
+    ],
+  },
+];

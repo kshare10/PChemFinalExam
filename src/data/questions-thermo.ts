@@ -1,0 +1,555 @@
+import { QuestionItem } from "@/types/curriculum";
+
+export const QUESTIONS_THERMO: QuestionItem[] = [
+  {
+    id: "t-conc-path",
+    moduleId: "thermodynamics",
+    sectionId: "3.1",
+    source: "Textbook Example",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "State Functions vs Path Functions (Heating Water)",
+    prompt:
+      "100 g of water is warmed from $20\\,^\\circ\\text{C}$ to $30\\,^\\circ\\text{C}$ either over a burner ($w=0$) or by mechanical stirring ($q=0$). Which quantities are identical in both experiments?",
+    options: [
+      "$\\Delta T$, $\\Delta U$, and $\\Delta H$ (state functions), while $q$ and $w$ differ",
+      "$q$ and $w$ are identical, while $\\Delta U$ differs",
+      "Only $\\Delta T$ is identical; $\\Delta U$ depends on whether heat or work entered",
+      "Both $\\Delta q$ and $\\Delta w$ are zero",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "$U, H, P, V, T, S, G, A$ are state functions (depend only on initial and final states). $q$ and $w$ are path functions (energy in transit).",
+    ],
+  },
+  {
+    id: "t-conc-maxwork",
+    moduleId: "thermodynamics",
+    sectionId: "3.1",
+    source: "Textbook Example",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Why Reversible Expansion Does Maximum Work",
+    prompt:
+      "An ideal gas expands isothermally from $V_1$ to $V_2$ in three ways: (1) into vacuum, (2) against constant $P_{\\text{ext}} = P_2$, and (3) reversibly. How do the magnitudes of work $|w|$ compare?",
+    options: [
+      "$|w_{\\text{vacuum}}| = 0 < |w_{\\text{const }P}| < |w_{\\text{rev}}|$ because the reversible isotherm encloses the largest $P$–$V$ area",
+      "$|w_{\\text{const }P}| > |w_{\\text{rev}}|$ because constant pressure pushes harder at the end",
+      "All three do the same work because $\\Delta U = 0$",
+      "Vacuum expansion does maximum work because there is no resistance",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "On a $P$–$V$ diagram, $|w|$ is the area under the path. Keeping $P_{\\text{ext}}$ infinitesimally below $P_{\\text{gas}}$ along $PV = nRT$ captures the maximum possible area.",
+    ],
+  },
+  {
+    id: "t-conc-calorim",
+    moduleId: "thermodynamics",
+    sectionId: "3.2",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Bomb Calorimeter vs Coffee-Cup Calorimeter",
+    prompt:
+      "Why does a bomb calorimeter directly measure $\\Delta U$, whereas an open coffee-cup calorimeter measures $\\Delta H$?",
+    options: [
+      "A bomb is sealed at constant volume ($w = 0 \\Rightarrow q_V = \\Delta U$), whereas a coffee cup is open at constant pressure ($q_P = \\Delta H$)",
+      "A bomb calorimeter prevents heat from leaving ($q = 0$), whereas a coffee cup has $w = -nRT$",
+      "Combustion reactions always have $\\Delta H = 0$",
+      "Coffee-cup calorimeters run reversibly, while bomb calorimeters are irreversible",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Constant $V \\Rightarrow \\Delta V = 0 \\Rightarrow w = 0 \\Rightarrow \\Delta U = q_V$. Constant $P$ (with only $P\\Delta V$ work) $\\Rightarrow \\Delta H = q_P$.",
+    ],
+  },
+  {
+    id: "t-conc-dh-du",
+    moduleId: "thermodynamics",
+    sectionId: "3.3",
+    source: "Textbook Example",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "When Does ΔH Differ Significantly from ΔU?",
+    prompt:
+      "Compare melting ice at $0\\,^\\circ\\text{C}$ vs boiling water at $100\\,^\\circ\\text{C}$ (Example 3.4). For which process is $\\Delta H - \\Delta U$ significant, and why?",
+    options: [
+      "Boiling water ($+3100\\text{ J mol}^{-1}$), because producing gas causes a large volume expansion ($P\\Delta V \\approx RT$)",
+      "Melting ice, because solid water is less dense than liquid water",
+      "Neither—$\\Delta H$ always equals $\\Delta U$ for phase transitions",
+      "Both differ by exactly $RT$",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Condensed-phase volume changes are tiny ($\\Delta H - \\Delta U = -0.16\\text{ J mol}^{-1}$ for ice melting). Producing 1 mol of gas does $P\\Delta V \\approx RT \\approx +3100\\text{ J mol}^{-1}$ of expansion work against the atmosphere.",
+    ],
+  },
+  {
+    id: "t-conc-cp-cv",
+    moduleId: "thermodynamics",
+    sectionId: "3.4",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Why C̄_P > C̄_V for an Ideal Gas",
+    prompt:
+      "Why is the molar heat capacity at constant pressure ($\\bar{C}_P$) larger than at constant volume ($\\bar{C}_V$) by $R$ for any ideal gas?",
+    options: [
+      "At constant $P$, part of the added heat goes into $P\\Delta V = nR\\Delta T$ expansion work, so more heat is required per kelvin rise",
+      "At constant $V$, molecules cannot translate or rotate",
+      "Gas molecules attract each other more strongly at constant $P$",
+      "At constant $P$, $U$ depends on both $P$ and $T$",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Since $\\Delta U = n\\bar{C}_V\\Delta T$ in both cases, heating at constant $P$ requires extra heat equal to $P\\Delta V = nR\\Delta T$, giving $\\bar{C}_P - \\bar{C}_V = R$.",
+    ],
+  },
+  {
+    id: "t-trap-adiab-sign",
+    moduleId: "thermodynamics",
+    sectionId: "3.5",
+    source: "Practice Exercise",
+    kind: "trap",
+    difficulty: 1,
+    title: "Signs in Adiabatic Compression",
+    prompt:
+      "An ideal gas is compressed adiabatically. Give the signs of $q$, $w$, and $\\Delta U$, and state what happens to $T$.",
+    options: [
+      "$q = 0$, $w > 0$, $\\Delta U > 0$, and $T$ rises",
+      "$q < 0$, $w > 0$, $\\Delta U = 0$, and $T$ stays constant",
+      "$q = 0$, $w < 0$, $\\Delta U < 0$, and $T$ drops",
+      "$q > 0$, $w = 0$, $\\Delta U > 0$, and $T$ rises",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Adiabatic $\\Rightarrow q = 0$. Compression $\\Rightarrow$ work done on gas ($w > 0$). First law: $\\Delta U = q + w = w > 0$, and for an ideal gas $U(T)$ rises.",
+    ],
+  },
+  {
+    id: "t-trap-1",
+    moduleId: "thermodynamics",
+    sectionId: "3.5",
+    source: "Exam Trap",
+    kind: "trap",
+    difficulty: 2,
+    title: "Adiabatic Expansion: Reversible vs Irreversible",
+    prompt: "When is $P_1 V_1^{\\gamma} = P_2 V_2^{\\gamma}$ valid to use?",
+    options: [
+      "ONLY for a reversible adiabatic expansion/compression of an ideal gas",
+      "For any adiabatic process, reversible or irreversible",
+      "For any reversible isothermal process",
+      "For both real liquids and ideal gases in a bomb calorimeter",
+    ],
+    correctIndex: 0,
+    trapWarning: "For irreversible adiabatic expansion against constant P_ext = P₂, use nC̄_V(T₂ − T₁) = −P₂(V₂ − V₁), NOT PV^γ!",
+    fullSolution: [
+      "$PV^\\gamma = \\text{const}$ requires reversible ($P_{\\text{ext}} = P_{\\text{gas}}$ at every step), adiabatic ($q = 0$), and ideal gas.",
+    ],
+  },
+  {
+    id: "t-conc-thermo-allotrope",
+    moduleId: "thermodynamics",
+    sectionId: "3.7",
+    source: "Exam Trap",
+    kind: "trap",
+    difficulty: 1,
+    title: "Standard Enthalpy of Formation of Allotropes & Phases",
+    prompt:
+      "Which species has $\\Delta_f H^\\circ = 0$ at $298\\text{ K}$ and $1\\text{ bar}$?",
+    options: [
+      "$\\text{C(graphite)}$ and $\\text{O}_2(g)$, but NOT $\\text{C(diamond)}$ or $\\text{O}_3(g)$",
+      "$\\text{C(diamond)}$, $\\text{O}_3(g)$, and $\\text{H}_2\\text{O}(l)$",
+      "All pure elements in any allotrope or phase",
+      "None—only $S^\\circ = 0$ for elements at $298\\text{ K}$",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "$\\Delta_f H^\\circ = 0$ ONLY for an element in its most stable form at 1 bar and 298 K ($\\text{O}_3 = +142.7$, $\\text{C(diamond)} = +1.90\\text{ kJ/mol}$). Also always watch phases: $\\text{H}_2\\text{O}(l)$ vs $\\text{H}_2\\text{O}(g)$ differ by $44.0\\text{ kJ/mol}$.",
+    ],
+  },
+  {
+    id: "t-trap-2",
+    moduleId: "thermodynamics",
+    sectionId: "3.8",
+    source: "Exam Trap",
+    kind: "trap",
+    difficulty: 1,
+    title: "Bond Enthalpies Subtraction Order",
+    prompt:
+      "Why do you compute $\\Delta_r H^\\circ \\approx \\sum \\text{BE}(\\text{reactants}) - \\sum \\text{BE}(\\text{products})$ with bond enthalpies, whereas $\\Delta_f H^\\circ$ uses Products − Reactants?",
+    options: [
+      "Breaking reactant bonds costs energy ($+$) and forming product bonds releases energy ($-$), so $\\text{broken} - \\text{formed} = \\text{reactants} - \\text{products}$",
+      "Bond enthalpies are negative numbers, unlike $\\Delta_f H^\\circ$",
+      "Bond enthalpies apply only at constant volume ($\\Delta U$), never constant pressure",
+      "Both formulas actually use Products − Reactants",
+    ],
+    correctIndex: 0,
+    trapWarning: "Remember: Bond Enthalpies = Reactants (broken) MINUS Products (formed), opposite of Δ_f H°!",
+    fullSolution: [
+      "Bond enthalpy is defined as the endothermic enthalpy required to break a bond ($>0$). Breaking reactant bonds ($+$) plus forming product bonds ($-$) gives Reactants − Products.",
+    ],
+  },
+  {
+    id: "t-conc-ent-vac",
+    moduleId: "thermodynamics",
+    sectionId: "4.2",
+    source: "Exam Trap",
+    kind: "trap",
+    difficulty: 2,
+    title: "Trap: Using q = 0 in ΔS = q/T for Free Expansion",
+    prompt:
+      "An ideal gas expands isothermally into a vacuum ($q = 0, w = 0$). A student writes $\\Delta S_{\\text{sys}} = q/T = 0$. What is wrong with this argument?",
+    options: [
+      "$\\Delta S_{\\text{sys}} = q_{\\text{rev}}/T$ requires a REVERSIBLE path; for irreversible vacuum expansion, $\\Delta S_{\\text{sys}} = nR\\ln(V_2/V_1) > 0$ and $\\Delta S_{\\text{surr}} = 0$",
+      "Nothing is wrong: $\\Delta S_{\\text{sys}} = 0$ and $\\Delta S_{\\text{surr}} > 0$",
+      "Work is $-nRT\\ln(V_2/V_1)$ into a vacuum",
+      "Entropy is a path function so vacuum expansion has undefined $\\Delta S$",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "$S$ is a state function, so $\\Delta S_{\\text{sys}} = nR\\ln(V_2/V_1) > 0$ regardless of path. Because the expansion is irreversible, $\\Delta S_{\\text{sys}} > q_{\\text{irrev}}/T = 0$.",
+    ],
+  },
+  {
+    id: "t-conc-carnot-cop",
+    moduleId: "thermodynamics",
+    sectionId: "4.3",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Carnot Efficiency Limit & Heat Pump COP > 1",
+    prompt:
+      "Why can a Carnot heat pump have a $\\text{COP} = 14.7$ ($> 1$), whereas a Carnot heat engine can NEVER reach efficiency $\\eta = 1$?",
+    options: [
+      "A heat pump moves existing outdoor thermal energy indoors using work ($\\text{COP} = q_2/w > 1$); an engine cannot reach $\\eta = 1$ unless $T_1 = 0\\text{ K}$ or $T_2 = \\infty$",
+      "A heat pump creates energy from nothing, breaking the First Law",
+      "Efficiency $\\eta$ can exceed 1 if $T_1$ is in Celsius",
+      "A Carnot engine has $\\eta = 1$ whenever $\\Delta U_{\\text{cycle}} = 0$",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "By energy conservation, $1\\text{ J}$ of work pumps $13.7\\text{ J}$ from outdoors to deliver $14.7\\text{ J}$ indoors ($\\text{COP}_{\\text{hp}} = \\text{COP}_{\\text{fridge}} + 1$). Engines need $T_{\\text{cold}} = 0\\text{ K}$ for $\\eta = 1$, which is unreachable.",
+    ],
+  },
+  {
+    id: "t-conc-trouton",
+    moduleId: "thermodynamics",
+    sectionId: "4.5",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Trouton's Rule & Hydrogen Bonding",
+    prompt:
+      "Most nonpolar liquids obey Trouton's rule ($\\Delta_{\\text{vap}} S \\approx 88\\text{ J K}^{-1}\\text{ mol}^{-1}$), yet water ($109.3$) and ethanol ($111.9$) are noticeably higher. Why?",
+    options: [
+      "Hydrogen bonding makes the liquid state unusually ordered, so vaporizing it produces a larger jump in entropy",
+      "Water has a lower molar mass than benzene",
+      "Hydrogen bonds remain intact in the gas phase",
+      "Water boils irreversibly at $373\\text{ K}$",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Strong H-bonds restrict molecular arrangement in liquid $\\text{H}_2\\text{O}$ and ethanol (lower $S_{\\text{liquid}}$), so $\\Delta_{\\text{vap}}S = S_{\\text{gas}} - S_{\\text{liquid}}$ is larger.",
+    ],
+  },
+  {
+    id: "t-conc-sign-ds",
+    moduleId: "thermodynamics",
+    sectionId: "4.6",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Predicting the Sign of ΔS Without Numbers",
+    prompt:
+      "Predict the signs of $\\Delta S$ for (a) $2\\text{SO}_2(g) + \\text{O}_2(g) \\to 2\\text{SO}_3(g)$, (b) $\\text{H}_2\\text{O}(s) \\to \\text{H}_2\\text{O}(l)$, and (c) $2\\text{NH}_3(g) \\to \\text{N}_2(g) + 3\\text{H}_2(g)$.",
+    options: [
+      "(a) negative, (b) positive, (c) positive",
+      "(a) positive, (b) negative, (c) negative",
+      "(a) negative, (b) negative, (c) positive",
+      "(a) positive, (b) positive, (c) negative",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "(a) $3\\text{ mol gas} \\to 2\\text{ mol gas}$ ($\\Delta S < 0$); (b) solid $\\to$ liquid gains rotational/translational freedom ($\\Delta S > 0$); (c) $2\\text{ mol gas} \\to 4\\text{ mol gas}$ ($\\Delta S > 0$).",
+    ],
+  },
+  {
+    id: "t-trap-3",
+    moduleId: "thermodynamics",
+    sectionId: "4.6",
+    source: "Exam Trap",
+    kind: "trap",
+    difficulty: 1,
+    title: "Third Law & Elements at 298 K",
+    prompt: "Which standard thermodynamic quantity is ZERO for pure $\\text{O}_2(g)$ at $298\\text{ K}$ and $1\\text{ bar}$?",
+    options: [
+      "$\\Delta_f H^\\circ$ and $\\Delta_f G^\\circ$ are $0$, while $\\bar{S}^\\circ = 205.0\\text{ J K}^{-1}\\text{ mol}^{-1} \\neq 0$",
+      "All three ($\\Delta_f H^\\circ, \\Delta_f G^\\circ, \\bar{S}^\\circ$) are $0$",
+      "Only $\\bar{S}^\\circ = 0$ by the Third Law",
+      "None of them are $0$ at $298\\text{ K}$",
+    ],
+    correctIndex: 0,
+    trapWarning: "Elements ONLY have S = 0 at 0 K (perfect crystal), NEVER at 298 K!",
+    fullSolution: [
+      "At 298 K and 1 bar, stable elements have $\\Delta_f H^\\circ = 0$ and $\\Delta_f G^\\circ = 0$, whereas absolute entropy $\\bar{S}^\\circ$ is positive ($205.0\\text{ J K}^{-1}\\text{ mol}^{-1}$ for $\\text{O}_2$).",
+    ],
+  },
+  {
+    id: "t-conc-boltz",
+    moduleId: "thermodynamics",
+    sectionId: "4.7",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "Microstates, Boltzmann Entropy & Why Heating Raises S",
+    prompt:
+      "Using Boltzmann's equation $S = k_B \\ln W$, why does heating a substance or expanding a gas increase its entropy $S$?",
+    options: [
+      "Heating lets molecules access higher energy levels, and expansion brings box energy levels closer together—both multiply the number of accessible microstates $W$",
+      "Heating decreases $W$ so $\\ln W$ becomes larger",
+      "Expanding a gas decreases the distance between energy levels, reducing $W$",
+      "At $0\\text{ K}$ in a perfect crystal, $W = 0$ so $S = 0$",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "A perfect crystal at $0\\text{ K}$ has $W = 1 \\Rightarrow S = k_B \\ln 1 = 0$. Expansion, mixing, heating, and phase transitions all increase the number of ways energy can be distributed ($W$), raising $S$.",
+    ],
+  },
+  {
+    id: "t-trap-4",
+    moduleId: "thermodynamics",
+    sectionId: "5.1",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Choosing G vs A in a Rigid Container",
+    prompt:
+      "A reaction runs inside a sealed, rigid steel container held at constant temperature $T$. Which state function determines spontaneity?",
+    options: [
+      "Helmholtz energy $A = U - TS$ (spontaneous if $\\Delta A < 0$)",
+      "Gibbs energy $G = H - TS$ (spontaneous if $\\Delta G < 0$)",
+      "Enthalpy $H = U + PV$ (spontaneous if $\\Delta H < 0$)",
+      "System entropy $S$ alone (spontaneous if $\\Delta S_{\\text{sys}} > 0$)",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Rigid container = constant $V$ (not constant $P$). Constant $T$ and $V$ spontaneity criterion is $dA \\le 0$ ($\\Delta A < 0$).",
+    ],
+  },
+  {
+    id: "t-conc-signs51",
+    moduleId: "thermodynamics",
+    sectionId: "5.1",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Four Sign Cases of ΔG = ΔH − TΔS",
+    prompt:
+      "A reaction has $\\Delta H > 0$ and $\\Delta S > 0$ (such as $\\text{CaCO}_3(s) \\to \\text{CaO}(s) + \\text{CO}_2(g)$). When is it spontaneous?",
+    options: [
+      "Only at high temperatures ($T > \\Delta H / \\Delta S$), where the $-T\\Delta S$ term outweighs $+\\Delta H$",
+      "Only at low temperatures ($T < \\Delta H / \\Delta S$)",
+      "At all temperatures",
+      "Never spontaneous at any temperature",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Table 5.1: ($+, +$) is entropy-driven at high $T$; ($-, -$) is enthalpy-driven at low $T$; ($-, +$) is always spontaneous; ($+, -$) is never spontaneous.",
+    ],
+  },
+  {
+    id: "t-conc-diamond",
+    moduleId: "thermodynamics",
+    sectionId: "5.3",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 1,
+    title: "Spontaneous Does Not Mean Fast (Diamonds & Glucose)",
+    prompt:
+      "At $298\\text{ K}$, $\\text{C(diamond)} \\to \\text{C(graphite)}$ has $\\Delta_r G^\\circ = -2.87\\text{ kJ mol}^{-1}$ and glucose combustion has $\\Delta_r G^\\circ = -2879\\text{ kJ mol}^{-1}$. Why do diamonds and glucose sit unchanged in air?",
+    options: [
+      "Thermodynamics ($\\Delta G < 0$) predicts direction/equilibrium, NOT speed—both face huge activation energy barriers (kinetics)",
+      "Air pressure shifts $\\Delta G$ to positive via $V\\Delta P$",
+      "At $298\\text{ K}$, $\\Delta_f G^\\circ$ applies only to gases",
+      "Because $\\Delta S < 0$ prevents the reaction from starting",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "Spontaneous never means fast: $\\Delta G < 0$ tells you which way is downhill, while activation energy $E_a$ controls how fast molecules cross the barrier.",
+    ],
+  },
+  {
+    id: "t-conc-dg-tp",
+    moduleId: "thermodynamics",
+    sectionId: "5.4",
+    source: "Practice Exercise",
+    kind: "conceptual",
+    difficulty: 2,
+    title: "How Gibbs Energy Varies with T and P",
+    prompt:
+      "From $dG = V\\,dP - S\\,dT$, how does molar Gibbs energy $\\bar{G}$ respond to increasing temperature at constant $P$ and increasing pressure at constant $T$?",
+    options: [
+      "Increasing $T$ always lowers $\\bar{G}$ (steepest for gases since $\\bar{S}_{\\text{gas}}$ is largest); increasing $P$ always raises $\\bar{G}$ (strongly for gases, negligibly for liquids/solids)",
+      "Increasing $T$ raises $\\bar{G}$ for solids and lowers it for gases",
+      "Increasing $P$ lowers $\\bar{G}$ for ideal gases via $\\Delta G = -nRT\\ln(P_2/P_1)$",
+      "Because $V$ and $S$ can be negative, $\\bar{G}$ has unpredictable slopes",
+    ],
+    correctIndex: 0,
+    fullSolution: [
+      "$(\\partial G/\\partial T)_P = -S < 0$ (gases drop fastest because they have the largest $S$), and $(\\partial G/\\partial P)_T = V > 0$ (large for gases, tiny $V\\Delta P$ for liquids/solids).",
+    ],
+  },
+  // High-yield Problem-Solving Questions (with Desmos Scientific Calculator omnipresent!)
+  {
+    id: "t-multi-1",
+    moduleId: "thermodynamics",
+    sectionId: "3.1",
+    source: "Practice Exercise",
+    kind: "multi-step",
+    difficulty: 2,
+    title: "Isothermal Expansion: Reversible vs Constant P_ext",
+    prompt:
+      "$2.00\\text{ mol}$ of an ideal gas at $298\\text{ K}$ expands isothermally from $10.0\\text{ L}$ to $30.0\\text{ L}$. Compare reversible expansion vs expansion against constant $P_{\\text{ext}} = 1.00\\text{ atm}$.",
+    steps: [
+      {
+        prompt: "Step 1: Find reversible isothermal work $w_{\\text{rev}}$ in kJ (include sign!).",
+        hint: "$w = -nRT\\ln(V_2/V_1)$ with $R = 8.314\\text{ J K}^{-1}\\text{ mol}^{-1}$, then divide by 1000.",
+        numericTarget: { value: -5.44, tolerancePercent: 3, unit: "kJ" },
+        explanation: "$w_{\\text{rev}} = -(2.00)(8.314)(298)\\ln(30.0/10.0)/1000 = -5.44\\text{ kJ}$.",
+      },
+      {
+        prompt: "Step 2: What is $\\Delta U$ (in kJ) for this ideal-gas isothermal expansion?",
+        hint: "For an ideal gas, $U$ depends ONLY on $T$.",
+        numericTarget: { value: 0, tolerancePercent: 1, unit: "kJ" },
+        explanation: "$\\Delta T = 0 \\Rightarrow \\Delta U = 0$ (and $\\Delta H = 0$), so $q = -w = +5.44\\text{ kJ}$.",
+      },
+      {
+        prompt: "Step 3: Now compute $w$ (in kJ, include sign) if it expands against constant $P_{\\text{ext}} = 1.00\\text{ atm}$.",
+        hint: "$w = -P_{\\text{ext}}\\Delta V$ in $\\text{L atm}$, then convert using $1\\text{ L atm} = 101.3\\text{ J}$.",
+        numericTarget: { value: -2.03, tolerancePercent: 3, unit: "kJ" },
+        explanation: "$w = -(1.00)(20.0)\\times 101.3 = -2026\\text{ J} = -2.03\\text{ kJ}$ (less work than reversible!).",
+      },
+    ],
+    fullSolution: [
+      "Reversible: $w = -5.44\\text{ kJ}$, $q = +5.44\\text{ kJ}$, $\\Delta U = \\Delta H = 0$.",
+      "Constant $P_{\\text{ext}}$: $w = -2.03\\text{ kJ}$, $q = +2.03\\text{ kJ}$ (reversible gives maximum work).",
+    ],
+  },
+  {
+    id: "t-num-2",
+    moduleId: "thermodynamics",
+    sectionId: "3.3",
+    source: "Practice Exercise",
+    kind: "numerical",
+    difficulty: 2,
+    title: "Converting Δ_r H° to Δ_r U° for Ammonia Synthesis",
+    prompt:
+      "For $\\text{N}_2(g) + 3\\text{H}_2(g) \\to 2\\text{NH}_3(g)$, $\\Delta_r H^\\circ = -92.6\\text{ kJ mol}^{-1}$ at $298\\text{ K}$. Find $\\Delta_r U^\\circ$ (in $\\text{kJ mol}^{-1}$, include sign).",
+    numericTarget: { value: -87.6, tolerancePercent: 2, unit: "kJ/mol" },
+    hints: [
+      "$\\Delta n_{\\text{gas}} = 2 - (1+3) = -2$.",
+      "Use $\\Delta U = \\Delta H - \\Delta n_{\\text{gas}} RT$, dividing $RT$ by 1000 for kJ.",
+    ],
+    fullSolution: [
+      "$\\Delta_r U^\\circ = -92.6 - (-2)(8.314)(298)/1000 = -92.6 + 4.96 = -87.6\\text{ kJ mol}^{-1}$.",
+    ],
+  },
+  {
+    id: "t-multi-3",
+    moduleId: "thermodynamics",
+    sectionId: "3.5",
+    source: "Practice Exercise",
+    kind: "multi-step",
+    difficulty: 3,
+    title: "Reversible Adiabatic Expansion of Diatomic Gas",
+    prompt:
+      "$1.00\\text{ mol}$ of a diatomic ideal gas ($\\gamma = 1.40$, $\\bar{C}_V = 20.79\\text{ J K}^{-1}\\text{ mol}^{-1}$) at $300\\text{ K}$ expands reversibly and adiabatically to TWICE its volume ($V_2 = 2V_1$).",
+    steps: [
+      {
+        prompt: "Step 1: Find final temperature $T_2$ in K.",
+        hint: "$T_1 V_1^{\\gamma-1} = T_2 V_2^{\\gamma-1} \\Rightarrow T_2 = 300\\times (0.5)^{0.4}$.",
+        numericTarget: { value: 227.4, tolerancePercent: 2, unit: "K" },
+        explanation: "$T_2 = 300\\times (0.5)^{0.4} = 227.4\\text{ K}$ ($\\Delta T = -72.6\\text{ K}$).",
+      },
+      {
+        prompt: "Step 2: Find $w = \\Delta U$ in kJ (include sign).",
+        hint: "Adiabatic means $q = 0$, so $w = \\Delta U = n\\bar{C}_V\\Delta T$.",
+        numericTarget: { value: -1.51, tolerancePercent: 3, unit: "kJ" },
+        explanation: "$w = \\Delta U = (1.00)(20.79)(-72.6)/1000 = -1.51\\text{ kJ}$ (and $\\Delta H = n\\bar{C}_P\\Delta T = -2.11\\text{ kJ}$).",
+      },
+    ],
+    fullSolution: [
+      "$T_2 = 300(0.5)^{0.4} = 227.4\\text{ K}$; $q = 0$; $w = \\Delta U = -1.51\\text{ kJ}$; $\\Delta H = -2.11\\text{ kJ}$.",
+    ],
+  },
+  {
+    id: "t-num-3",
+    moduleId: "thermodynamics",
+    sectionId: "3.7",
+    source: "Textbook Example",
+    kind: "numerical",
+    difficulty: 2,
+    title: "Kirchhoff's Law: 3O₂ → 2O₃ at 380 K (Example 3.11)",
+    prompt:
+      "At $298\\text{ K}$, $3\\text{O}_2(g) \\to 2\\text{O}_3(g)$ has $\\Delta_r H^\\circ = 285.4\\text{ kJ mol}^{-1}$. Given $\\bar{C}_P(\\text{O}_3) = 38.2$ and $\\bar{C}_P(\\text{O}_2) = 29.4\\text{ J K}^{-1}\\text{ mol}^{-1}$, find $\\Delta_r H$ at $380\\text{ K}$ (in $\\text{kJ mol}^{-1}$).",
+    numericTarget: { value: 284.4, tolerancePercent: 1, unit: "kJ/mol" },
+    hints: [
+      "$\\Delta C_P = 2(38.2) - 3(29.4) = -11.8\\text{ J K}^{-1}\\text{ mol}^{-1}$.",
+      "Divide $\\Delta C_P \\Delta T$ by 1000 to convert J to kJ before adding to 285.4!",
+    ],
+    fullSolution: [
+      "$\\Delta C_P = -11.8\\text{ J K}^{-1}\\text{ mol}^{-1}$.",
+      "$\\Delta_r H(380) = 285.4 + (-11.8)(82)/1000 = 284.4\\text{ kJ mol}^{-1}$.",
+    ],
+  },
+  {
+    id: "t-num-4",
+    moduleId: "thermodynamics",
+    sectionId: "4.3",
+    source: "Practice Exercise",
+    kind: "numerical",
+    difficulty: 2,
+    title: "Freezer Maximum COP & Minimum Work",
+    prompt:
+      "A freezer stays at $-5\\,^\\circ\\text{C}$ ($268\\text{ K}$) in a $25\\,^\\circ\\text{C}$ ($298\\text{ K}$) kitchen. Calculate the minimum work $w$ (in J) needed to remove $1000\\text{ J}$ of heat from the freezer.",
+    numericTarget: { value: 112, tolerancePercent: 3, unit: "J" },
+    hints: [
+      "$\\text{COP}_{\\text{fridge}} = T_1 / (T_2 - T_1) = 268 / (298 - 268) = 8.93$.",
+      "$w = q_1 / \\text{COP} = 1000 / 8.93$.",
+    ],
+    fullSolution: [
+      "$\\text{COP} = 268 / 30 = 8.933 \\Rightarrow w = 1000 / 8.933 = 112\\text{ J}$.",
+    ],
+  },
+  {
+    id: "t-multi-5",
+    moduleId: "thermodynamics",
+    sectionId: "5.1",
+    source: "Practice Exercise",
+    kind: "multi-step",
+    difficulty: 2,
+    title: "CaCO₃ Decomposition & Switch-Over Temperature",
+    prompt:
+      "For $\\text{CaCO}_3(s) \\to \\text{CaO}(s) + \\text{CO}_2(g)$, $\\Delta H^\\circ = +178\\text{ kJ mol}^{-1}$ and $\\Delta S^\\circ = +161\\text{ J K}^{-1}\\text{ mol}^{-1}$.",
+    steps: [
+      {
+        prompt: "Step 1: Compute $\\Delta G^\\circ$ at $25\\,^\\circ\\text{C}$ ($298\\text{ K}$) in $\\text{kJ mol}^{-1}$.",
+        hint: "Convert $\\Delta S^\\circ$ to $0.161\\text{ kJ K}^{-1}\\text{ mol}^{-1}$ first!",
+        numericTarget: { value: 130, tolerancePercent: 2, unit: "kJ/mol" },
+        explanation: "$\\Delta G^\\circ = 178 - (298)(0.161) = +130\\text{ kJ mol}^{-1} > 0$ (not spontaneous at 298 K).",
+      },
+      {
+        prompt: "Step 2: Above what temperature $T$ (in K) does this reaction become spontaneous?",
+        hint: "Set $\\Delta G = 0 \\Rightarrow T = \\Delta H / \\Delta S = 178\\,000 / 161$.",
+        numericTarget: { value: 1106, tolerancePercent: 2, unit: "K" },
+        explanation: "$T = 178\\,000/161 = 1106\\text{ K}$ (since $\\Delta H > 0$ and $\\Delta S > 0$, spontaneous ABOVE $1106\\text{ K}$).",
+      },
+    ],
+    fullSolution: [
+      "At 298 K: $\\Delta G^\\circ = +130\\text{ kJ mol}^{-1}$ (nonspontaneous).",
+      "Switch-over: $T = 178\\,000/161 = 1106\\text{ K}$; spontaneous above $1106\\text{ K}$.",
+    ],
+  },
+];

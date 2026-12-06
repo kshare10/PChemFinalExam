@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+  --paper: #f8f6f1;
+  --surface: #ffffff;
+  --surface-alt: #f2efe8;
+  --border: #e0dcd2;
+  --border-strong: #c8c2b4;
+  --ink: #1a1917;
+  --ink-soft: #44413c;
+  --muted: #6f6a61;
+  --accent: #1d4ed8;
+  --accent-soft: #eff4ff;
+  --accent-border: #bfdbfe;
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --ok-border: #bbf7d0;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --warn-border: #fde68a;
+  --err: #b91c1c;
+  --err-soft: #fef2f2;
+  --err-border: #fecaca;
+  --plot-bg: #fcfbf8;
+  --plot-axis: #94a3b8;
+}
+
+html.dark {
+  color-scheme: dark;
+  --paper: #141413;
+  --surface: #1c1c1a;
+  --surface-alt: #242421;
+  --border: #2e2d29;
+  --border-strong: #42403a;
+  --ink: #ece9e1;
+  --ink-soft: #c7c3b9;
+  --muted: #938e84;
+  --accent: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --accent-border: rgba(96, 165, 250, 0.3);
+  --ok: #4ade80;
+  --ok-soft: rgba(34, 197, 94, 0.1);
+  --ok-border: rgba(74, 222, 128, 0.28);
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.1);
+  --warn-border: rgba(251, 191, 36, 0.28);
+  --err: #f87171;
+  --err-soft: rgba(239, 68, 68, 0.1);
+  --err-border: rgba(248, 113, 113, 0.3);
+  --plot-bg: #171715;
+  --plot-axis: #64748b;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* KaTeX typography polish */
+.katex-display {
+  margin: 0.65rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex {
+  font-size: 1.03em;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(115, 110, 100, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(115, 110, 100, 0.45);
 }
