@@ -12,12 +12,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "You combine two identical flasks of $\\text{N}_2$ gas, each at $P = 1.0\\text{ atm}$, $T = 300\\text{ K}$, and $V = 2.0\\text{ L}$. Which property DOES double in the combined system?",
     options: [
-      "Internal energy $U$ and volume $V$",
       "Pressure $P$ and molar volume $\\bar{V}$",
-      "Density $\\rho$ and temperature $T$",
       "Molar mass $\\mathcal{M}$ and root-mean-square speed $v_{\\text{rms}}$",
+      "Density $\\rho$ and temperature $T$",
+      "Internal energy $U$ and volume $V$",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     trapWarning: "Ratios of two extensive properties (like $\\rho = m/V$ and $\\bar{V} = V/n$) are always intensive!",
     fullSolution: [
       "Extensive properties scale with amount: mass, volume $V$, internal energy $U$, $H$, $S$, $G$.",
@@ -35,12 +35,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "A rigid, sealed steel cylinder containing gas sits in a $298\\text{ K}$ water bath so heat can cross the metal walls, though no gas escapes. How is this system classified?",
     options: [
-      "Closed system (exchanges energy, not mass)",
+      "Adiabatic system (no heat exchange)",
       "Open system (exchanges both mass and energy)",
       "Isolated system (exchanges neither mass nor energy)",
-      "Adiabatic system (no heat exchange)",
+      "Closed system (exchanges energy, not mass)",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "Open = mass + energy; Closed = energy only (sealed piston or rigid conducting vessel); Isolated = neither mass nor energy.",
     ],
@@ -56,12 +56,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "What does the Zeroth Law of Thermodynamics establish operationally, and what curve traces all $(P, V)$ states of a gas in thermal equilibrium with a reference bath?",
     options: [
+      "Total pressure equals the sum of partial pressures; states form an isochore",
+      "Entropy of a crystal approaches zero at $0\\text{ K}$; states form an isobar",
       "Thermal equilibrium is transitive (enabling thermometers); states at the same $T$ form an isotherm",
       "Energy is conserved across boundaries; states at the same $T$ form an adiabat",
-      "Entropy of a crystal approaches zero at $0\\text{ K}$; states form an isobar",
-      "Total pressure equals the sum of partial pressures; states form an isochore",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "If A is in thermal equilibrium with B and B with C, then A is in thermal equilibrium with C (Zeroth Law). Plotting all $(P, V)$ pairs sharing that temperature yields an isotherm.",
     ],
@@ -78,8 +78,8 @@ export const QUESTIONS_GASES: QuestionItem[] = [
       "Which pressure defines modern thermodynamic standard states ($\\Delta_f H^\\circ, \\Delta_f G^\\circ, S^\\circ$) vs normal boiling/freezing points?",
     options: [
       "Standard state = $1\\text{ bar}$ ($10^5\\text{ Pa}$); normal $T_b/T_f$ = $1\\text{ atm}$ ($1.01325\\times 10^5\\text{ Pa}$)",
-      "Standard state = $1\\text{ atm}$; normal $T_b/T_f$ = $1\\text{ bar}$",
       "Both are defined at exactly $100\\text{ kPa}$",
+      "Standard state = $1\\text{ atm}$; normal $T_b/T_f$ = $1\\text{ bar}$",
       "Both are defined at $760\\text{ Pa}$",
     ],
     correctIndex: 0,
@@ -99,12 +99,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "Which instrument is best suited for measuring a gas pressure BELOW atmospheric pressure ($P_{\\text{gas}} < P_{\\text{atm}}$) directly from mercury column height $h$?",
     options: [
-      "A closed-tube manometer (vacuum above the closed arm gives $P_{\\text{gas}} = P_h$)",
-      "A barometer open at both ends",
-      "An open-tube manometer where $P_{\\text{gas}} = P_{\\text{atm}} + P_h$",
       "A bomb calorimeter",
+      "A closed-tube manometer (vacuum above the closed arm gives $P_{\\text{gas}} = P_h$)",
+      "An open-tube manometer where $P_{\\text{gas}} = P_{\\text{atm}} + P_h$",
+      "A barometer open at both ends",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "From Figure 1.4: a closed-tube manometer is normally used for pressures lower than $P_{\\text{atm}}$, whereas an open-tube manometer is suited for $P_{\\text{gas}} \\ge P_{\\text{atm}}$.",
     ],
@@ -120,12 +120,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "Under which temperature and pressure regime do real gases most closely obey $PV = nRT$?",
     options: [
-      "High temperature ($\\ge 25\\,^\\circ\\text{C}$) and low pressure ($\\le 10\\text{ atm}$)",
-      "Low temperature (near condensation) and high pressure ($> 200\\text{ atm}$)",
       "At the critical point $(T_c, P_c)$",
       "High pressure and high density so collisions are frequent",
+      "High temperature ($\\ge 25\\,^\\circ\\text{C}$) and low pressure ($\\le 10\\text{ atm}$)",
+      "Low temperature (near condensation) and high pressure ($> 200\\text{ atm}$)",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "At low $P$, molecules are far apart (making finite volume $b$ and short-range repulsions negligible); at high $T$, kinetic energy overwhelms intermolecular attractions ($a$).",
     ],
@@ -162,9 +162,9 @@ export const QUESTIONS_GASES: QuestionItem[] = [
       "Why do deep-sea divers replace nitrogen with helium in high-pressure breathing mixtures (in addition to lowering $\\text{O}_2$ percentage to keep $P_{\\text{O}_2} \\approx 0.2\\text{ atm}$)?",
     options: [
       "At $P_{\\text{N}_2} > 1\\text{ atm}$, $\\text{N}_2$ dissolves in blood causing nitrogen narcosis; He is inert and far less soluble",
-      "Helium raises the total pressure inside the tank via Dalton's law",
       "Nitrogen reacts irreversibly with oxygen above $4\\text{ atm}$",
       "Helium has a higher molar mass, slowing diffusion into the lungs",
+      "Helium raises the total pressure inside the tank via Dalton's law",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -182,12 +182,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "At $300\\text{ K}$ and $100\\text{ atm}$, $\\text{CH}_4$ has compressibility factor $Z = 0.83$, whereas $\\text{He}$ at $273\\text{ K}$ and $200\\text{ atm}$ has $Z > 1$. Which statement is true?",
     options: [
-      "For $\\text{CH}_4$ ($Z < 1$), attractive forces dominate so it is MORE compressible than an ideal gas; for $\\text{He}$ ($Z > 1$), repulsive/volume effects dominate.",
-      "For $\\text{CH}_4$ ($Z < 1$), repulsive forces dominate so its molar volume is LARGER than ideal.",
       "Every real gas always has $Z < 1$ at all pressures above $1\\text{ atm}$.",
       "At $P \\to 0$, $Z$ approaches $0$ for real gases.",
+      "For $\\text{CH}_4$ ($Z < 1$), attractive forces dominate so it is MORE compressible than an ideal gas; for $\\text{He}$ ($Z > 1$), repulsive/volume effects dominate.",
+      "For $\\text{CH}_4$ ($Z < 1$), repulsive forces dominate so its molar volume is LARGER than ideal.",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     trapWarning: "Z < 1 means V̄ < V̄_ideal (easier to compress, attractions win). Z > 1 means harder to compress (repulsions/b win).",
     fullSolution: [
       "By definition $Z = P\\bar{V}/(RT) = \\bar{V}/\\bar{V}_{\\text{ideal}}$.",
@@ -205,12 +205,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "In the van der Waals equation $\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT$, why is $\\frac{an^2}{V^2}$ ADDED to the measured pressure $P$?",
     options: [
-      "Intermolecular attractions slow molecules heading toward the wall, making measured $P$ lower than the ideal pressure $P + an^2/V^2$",
-      "Intermolecular attractions push molecules harder against the wall, raising $P$",
       "Finite molecular volume reduces the pressure exerted on the wall",
+      "Intermolecular attractions push molecules harder against the wall, raising $P$",
       "Both $a$ and $b$ represent long-range attractive interactions",
+      "Intermolecular attractions slow molecules heading toward the wall, making measured $P$ lower than the ideal pressure $P + an^2/V^2$",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "Both collision frequency and impact momentum are reduced by neighbor attractions proportional to $(n/V)^2$, so $P_{\\text{measured}} < P_{\\text{no attractions}} = P + an^2/V^2$ (Figure 1.7).",
     ],
@@ -256,9 +256,9 @@ export const QUESTIONS_GASES: QuestionItem[] = [
       "On Andrews's $P$–$V$ isotherms for $\\text{CO}_2$ ($T_c = 304.2\\text{ K}$), what happens if you compress $\\text{CO}_2$ at $320\\text{ K}$ to $500\\text{ atm}$?",
     options: [
       "It remains a single supercritical fluid phase—no liquid meniscus ever forms above $T_c$.",
-      "It condenses along a horizontal vapor-pressure plateau once $P > P_c$.",
-      "It freezes directly into solid dry ice because $P > 73\\text{ atm}$.",
       "Its three van der Waals molar-volume roots all become real and distinct.",
+      "It freezes directly into solid dry ice because $P > 73\\text{ atm}$.",
+      "It condenses along a horizontal vapor-pressure plateau once $P > P_c$.",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -276,12 +276,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "Why are condensation and critical opalescence impossible for a strictly ideal gas, and what causes critical opalescence just below $T_c$?",
     options: [
-      "Condensation requires attractive forces and finite molecular volume; critical opalescence comes from light scattering by huge density fluctuations near $T_c$",
-      "An ideal gas condenses only when $P > P_c$; opalescence is caused by chemical decomposition",
-      "Condensation happens when repulsive forces drop to zero; opalescence is fluorescence",
       "Ideal gases have $\\bar{V}_c = 3b$, so they condense at $0\\text{ atm}$",
+      "An ideal gas condenses only when $P > P_c$; opalescence is caused by chemical decomposition",
+      "Condensation requires attractive forces and finite molecular volume; critical opalescence comes from light scattering by huge density fluctuations near $T_c$",
+      "Condensation happens when repulsive forces drop to zero; opalescence is fluorescence",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "Without attractions no gas could ever condense, and without molecular volume no liquid could exist. Just below $T_c$, large density fluctuations scatter light (critical opalescence, Fig. 1.10).",
     ],
@@ -313,12 +313,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "Which two postulates of the kinetic molecular model (Section 2.1) break down first when a gas is compressed to high pressure and cooled?",
     options: [
-      "Negligible molecular volume (Postulate 2) and zero intermolecular attractions/repulsions (Postulate 5)",
-      "Constant random motion (Postulate 3) and molecular mass > 0 (Postulate 2)",
       "Elastic wall collisions (Postulate 4) and large number of molecules (Postulate 1)",
+      "Negligible molecular volume (Postulate 2) and zero intermolecular attractions/repulsions (Postulate 5)",
       "Conservation of momentum and equal probability along $x, y, z$",
+      "Constant random motion (Postulate 3) and molecular mass > 0 (Postulate 2)",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "High pressure forces molecules close together (finite volume $b$ matters) and low temperature makes attractive forces ($a$) compete with kinetic energy.",
     ],
@@ -334,12 +334,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "In the kinetic derivation $P = \\frac{Nm\\overline{v^2}}{3V}$, why does pressure scale with the SQUARE of molecular speed ($\overline{v^2}$) rather than linearly with speed?",
     options: [
-      "Doubling speed doubles BOTH the collision frequency with the wall ($v_x/2l$) AND the momentum transferred per collision ($2mv_x$)",
       "Kinetic energy is defined with $\\frac{1}{3}$ instead of $\\frac{1}{2}$",
       "Molecules only collide with the $yz$ wall along the $x$-axis",
       "Volume $V = l^3$ cancels one factor of speed",
+      "Doubling speed doubles BOTH the collision frequency with the wall ($v_x/2l$) AND the momentum transferred per collision ($2mv_x$)",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "As Section 2.2 explains: larger speed increases both how often molecules hit the wall ($\\propto v_x$) and how hard each rebound transfers momentum ($\\propto 2mv_x$), producing $v_x^2$.",
     ],
@@ -355,12 +355,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "Flask A holds $1.0\\text{ mol}$ $\\text{He}$ ($4.00\\text{ g/mol}$) and Flask B holds $1.0\\text{ mol}$ $\\text{CH}_4$ ($16.0\\text{ g/mol}$), both at $300\\text{ K}$. Compare $\\bar{E}_{\\text{trans}}$ and $v_{\\text{rms}}$.",
     options: [
-      "Same $\\bar{E}_{\\text{trans}} = \\frac{3}{2}k_B T$, while $v_{\\text{rms}}(\\text{He}) = 2\\,v_{\\text{rms}}(\\text{CH}_4)$",
       "He has $4\\times$ higher $\\bar{E}_{\\text{trans}}$ and $4\\times$ higher $v_{\\text{rms}}$",
-      "Both have the same $v_{\\text{rms}}$, while $\\text{CH}_4$ has $4\\times$ higher $\\bar{E}_{\\text{trans}}$",
       "Same $\\bar{E}_{\\text{trans}}$, while $v_{\\text{rms}}(\\text{He}) = 4\\,v_{\\text{rms}}(\\text{CH}_4)$",
+      "Same $\\bar{E}_{\\text{trans}} = \\frac{3}{2}k_B T$, while $v_{\\text{rms}}(\\text{He}) = 2\\,v_{\\text{rms}}(\\text{CH}_4)$",
+      "Both have the same $v_{\\text{rms}}$, while $\\text{CH}_4$ has $4\\times$ higher $\\bar{E}_{\\text{trans}}$",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     trapWarning: "Average translational kinetic energy depends ONLY on T (3/2 k_B T), NEVER on molar mass!",
     fullSolution: [
       "$\\bar{E}_{\\text{trans}} = \\frac{3}{2}k_B T$ depends solely on $T$, so both gases have identical average translational kinetic energy.",
@@ -397,12 +397,12 @@ export const QUESTIONS_GASES: QuestionItem[] = [
     prompt:
       "According to the isothermal barometric formula $P = P_0 e^{-g\\mathcal{M}h/RT}$, how do altitude $h$ and molar mass $\\mathcal{M}$ affect atmospheric pressure?",
     options: [
-      "Pressure decays exponentially with altitude $h$, and heavier gases (larger $\\mathcal{M}$) decay faster with height than lighter gases",
-      "Pressure decreases linearly with $h$ at the same rate for all gases",
-      "Lighter gases settle closer to Earth's surface while heavier gases rise",
       "Higher temperature $T$ causes pressure to drop faster with altitude",
+      "Pressure decays exponentially with altitude $h$, and heavier gases (larger $\\mathcal{M}$) decay faster with height than lighter gases",
+      "Lighter gases settle closer to Earth's surface while heavier gases rise",
+      "Pressure decreases linearly with $h$ at the same rate for all gases",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Translational thermal kinetic energy competes with gravitational sedimentation. Larger $\\mathcal{M}$ makes $-g\\mathcal{M}h/RT$ more negative, so heavier gases thin out faster with $h$.",
     ],

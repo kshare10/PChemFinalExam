@@ -12,12 +12,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "100 g of water is warmed from $20\\,^\\circ\\text{C}$ to $30\\,^\\circ\\text{C}$ either over a burner ($w=0$) or by mechanical stirring ($q=0$). Which quantities are identical in both experiments?",
     options: [
-      "$\\Delta T$, $\\Delta U$, and $\\Delta H$ (state functions), while $q$ and $w$ differ",
-      "$q$ and $w$ are identical, while $\\Delta U$ differs",
       "Only $\\Delta T$ is identical; $\\Delta U$ depends on whether heat or work entered",
       "Both $\\Delta q$ and $\\Delta w$ are zero",
+      "$q$ and $w$ are identical, while $\\Delta U$ differs",
+      "$\\Delta T$, $\\Delta U$, and $\\Delta H$ (state functions), while $q$ and $w$ differ",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "$U, H, P, V, T, S, G, A$ are state functions (depend only on initial and final states). $q$ and $w$ are path functions (energy in transit).",
     ],
@@ -33,12 +33,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "An ideal gas expands isothermally from $V_1$ to $V_2$ in three ways: (1) into vacuum, (2) against constant $P_{\\text{ext}} = P_2$, and (3) reversibly. How do the magnitudes of work $|w|$ compare?",
     options: [
-      "$|w_{\\text{vacuum}}| = 0 < |w_{\\text{const }P}| < |w_{\\text{rev}}|$ because the reversible isotherm encloses the largest $P$–$V$ area",
       "$|w_{\\text{const }P}| > |w_{\\text{rev}}|$ because constant pressure pushes harder at the end",
       "All three do the same work because $\\Delta U = 0$",
+      "$|w_{\\text{vacuum}}| = 0 < |w_{\\text{const }P}| < |w_{\\text{rev}}|$ because the reversible isotherm encloses the largest $P$–$V$ area",
       "Vacuum expansion does maximum work because there is no resistance",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "On a $P$–$V$ diagram, $|w|$ is the area under the path. Keeping $P_{\\text{ext}}$ infinitesimally below $P_{\\text{gas}}$ along $PV = nRT$ captures the maximum possible area.",
     ],
@@ -55,8 +55,8 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
       "Why does a bomb calorimeter directly measure $\\Delta U$, whereas an open coffee-cup calorimeter measures $\\Delta H$?",
     options: [
       "A bomb is sealed at constant volume ($w = 0 \\Rightarrow q_V = \\Delta U$), whereas a coffee cup is open at constant pressure ($q_P = \\Delta H$)",
-      "A bomb calorimeter prevents heat from leaving ($q = 0$), whereas a coffee cup has $w = -nRT$",
       "Combustion reactions always have $\\Delta H = 0$",
+      "A bomb calorimeter prevents heat from leaving ($q = 0$), whereas a coffee cup has $w = -nRT$",
       "Coffee-cup calorimeters run reversibly, while bomb calorimeters are irreversible",
     ],
     correctIndex: 0,
@@ -75,12 +75,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "Compare melting ice at $0\\,^\\circ\\text{C}$ vs boiling water at $100\\,^\\circ\\text{C}$ (Example 3.4). For which process is $\\Delta H - \\Delta U$ significant, and why?",
     options: [
-      "Boiling water ($+3100\\text{ J mol}^{-1}$), because producing gas causes a large volume expansion ($P\\Delta V \\approx RT$)",
-      "Melting ice, because solid water is less dense than liquid water",
-      "Neither—$\\Delta H$ always equals $\\Delta U$ for phase transitions",
       "Both differ by exactly $RT$",
+      "Melting ice, because solid water is less dense than liquid water",
+      "Boiling water ($+3100\\text{ J mol}^{-1}$), because producing gas causes a large volume expansion ($P\\Delta V \\approx RT$)",
+      "Neither—$\\Delta H$ always equals $\\Delta U$ for phase transitions",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "Condensed-phase volume changes are tiny ($\\Delta H - \\Delta U = -0.16\\text{ J mol}^{-1}$ for ice melting). Producing 1 mol of gas does $P\\Delta V \\approx RT \\approx +3100\\text{ J mol}^{-1}$ of expansion work against the atmosphere.",
     ],
@@ -96,12 +96,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "Why is the molar heat capacity at constant pressure ($\\bar{C}_P$) larger than at constant volume ($\\bar{C}_V$) by $R$ for any ideal gas?",
     options: [
-      "At constant $P$, part of the added heat goes into $P\\Delta V = nR\\Delta T$ expansion work, so more heat is required per kelvin rise",
       "At constant $V$, molecules cannot translate or rotate",
-      "Gas molecules attract each other more strongly at constant $P$",
       "At constant $P$, $U$ depends on both $P$ and $T$",
+      "Gas molecules attract each other more strongly at constant $P$",
+      "At constant $P$, part of the added heat goes into $P\\Delta V = nR\\Delta T$ expansion work, so more heat is required per kelvin rise",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "Since $\\Delta U = n\\bar{C}_V\\Delta T$ in both cases, heating at constant $P$ requires extra heat equal to $P\\Delta V = nR\\Delta T$, giving $\\bar{C}_P - \\bar{C}_V = R$.",
     ],
@@ -118,9 +118,9 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
       "An ideal gas is compressed adiabatically. Give the signs of $q$, $w$, and $\\Delta U$, and state what happens to $T$.",
     options: [
       "$q = 0$, $w > 0$, $\\Delta U > 0$, and $T$ rises",
+      "$q > 0$, $w = 0$, $\\Delta U > 0$, and $T$ rises",
       "$q < 0$, $w > 0$, $\\Delta U = 0$, and $T$ stays constant",
       "$q = 0$, $w < 0$, $\\Delta U < 0$, and $T$ drops",
-      "$q > 0$, $w = 0$, $\\Delta U > 0$, and $T$ rises",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -138,9 +138,9 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt: "When is $P_1 V_1^{\\gamma} = P_2 V_2^{\\gamma}$ valid to use?",
     options: [
       "ONLY for a reversible adiabatic expansion/compression of an ideal gas",
+      "For both real liquids and ideal gases in a bomb calorimeter",
       "For any adiabatic process, reversible or irreversible",
       "For any reversible isothermal process",
-      "For both real liquids and ideal gases in a bomb calorimeter",
     ],
     correctIndex: 0,
     trapWarning: "For irreversible adiabatic expansion against constant P_ext = P₂, use nC̄_V(T₂ − T₁) = −P₂(V₂ − V₁), NOT PV^γ!",
@@ -160,9 +160,9 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
       "Which species has $\\Delta_f H^\\circ = 0$ at $298\\text{ K}$ and $1\\text{ bar}$?",
     options: [
       "$\\text{C(graphite)}$ and $\\text{O}_2(g)$, but NOT $\\text{C(diamond)}$ or $\\text{O}_3(g)$",
+      "None—only $S^\\circ = 0$ for elements at $298\\text{ K}$",
       "$\\text{C(diamond)}$, $\\text{O}_3(g)$, and $\\text{H}_2\\text{O}(l)$",
       "All pure elements in any allotrope or phase",
-      "None—only $S^\\circ = 0$ for elements at $298\\text{ K}$",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -180,12 +180,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "Why do you compute $\\Delta_r H^\\circ \\approx \\sum \\text{BE}(\\text{reactants}) - \\sum \\text{BE}(\\text{products})$ with bond enthalpies, whereas $\\Delta_f H^\\circ$ uses Products − Reactants?",
     options: [
-      "Breaking reactant bonds costs energy ($+$) and forming product bonds releases energy ($-$), so $\\text{broken} - \\text{formed} = \\text{reactants} - \\text{products}$",
       "Bond enthalpies are negative numbers, unlike $\\Delta_f H^\\circ$",
       "Bond enthalpies apply only at constant volume ($\\Delta U$), never constant pressure",
+      "Breaking reactant bonds costs energy ($+$) and forming product bonds releases energy ($-$), so $\\text{broken} - \\text{formed} = \\text{reactants} - \\text{products}$",
       "Both formulas actually use Products − Reactants",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     trapWarning: "Remember: Bond Enthalpies = Reactants (broken) MINUS Products (formed), opposite of Δ_f H°!",
     fullSolution: [
       "Bond enthalpy is defined as the endothermic enthalpy required to break a bond ($>0$). Breaking reactant bonds ($+$) plus forming product bonds ($-$) gives Reactants − Products.",
@@ -203,9 +203,9 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
       "An ideal gas expands isothermally into a vacuum ($q = 0, w = 0$). A student writes $\\Delta S_{\\text{sys}} = q/T = 0$. What is wrong with this argument?",
     options: [
       "$\\Delta S_{\\text{sys}} = q_{\\text{rev}}/T$ requires a REVERSIBLE path; for irreversible vacuum expansion, $\\Delta S_{\\text{sys}} = nR\\ln(V_2/V_1) > 0$ and $\\Delta S_{\\text{surr}} = 0$",
-      "Nothing is wrong: $\\Delta S_{\\text{sys}} = 0$ and $\\Delta S_{\\text{surr}} > 0$",
-      "Work is $-nRT\\ln(V_2/V_1)$ into a vacuum",
       "Entropy is a path function so vacuum expansion has undefined $\\Delta S$",
+      "Work is $-nRT\\ln(V_2/V_1)$ into a vacuum",
+      "Nothing is wrong: $\\Delta S_{\\text{sys}} = 0$ and $\\Delta S_{\\text{surr}} > 0$",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -224,8 +224,8 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
       "Why can a Carnot heat pump have a $\\text{COP} = 14.7$ ($> 1$), whereas a Carnot heat engine can NEVER reach efficiency $\\eta = 1$?",
     options: [
       "A heat pump moves existing outdoor thermal energy indoors using work ($\\text{COP} = q_2/w > 1$); an engine cannot reach $\\eta = 1$ unless $T_1 = 0\\text{ K}$ or $T_2 = \\infty$",
-      "A heat pump creates energy from nothing, breaking the First Law",
       "Efficiency $\\eta$ can exceed 1 if $T_1$ is in Celsius",
+      "A heat pump creates energy from nothing, breaking the First Law",
       "A Carnot engine has $\\eta = 1$ whenever $\\Delta U_{\\text{cycle}} = 0$",
     ],
     correctIndex: 0,
@@ -244,12 +244,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "Most nonpolar liquids obey Trouton's rule ($\\Delta_{\\text{vap}} S \\approx 88\\text{ J K}^{-1}\\text{ mol}^{-1}$), yet water ($109.3$) and ethanol ($111.9$) are noticeably higher. Why?",
     options: [
-      "Hydrogen bonding makes the liquid state unusually ordered, so vaporizing it produces a larger jump in entropy",
       "Water has a lower molar mass than benzene",
       "Hydrogen bonds remain intact in the gas phase",
+      "Hydrogen bonding makes the liquid state unusually ordered, so vaporizing it produces a larger jump in entropy",
       "Water boils irreversibly at $373\\text{ K}$",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "Strong H-bonds restrict molecular arrangement in liquid $\\text{H}_2\\text{O}$ and ethanol (lower $S_{\\text{liquid}}$), so $\\Delta_{\\text{vap}}S = S_{\\text{gas}} - S_{\\text{liquid}}$ is larger.",
     ],
@@ -265,12 +265,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "Predict the signs of $\\Delta S$ for (a) $2\\text{SO}_2(g) + \\text{O}_2(g) \\to 2\\text{SO}_3(g)$, (b) $\\text{H}_2\\text{O}(s) \\to \\text{H}_2\\text{O}(l)$, and (c) $2\\text{NH}_3(g) \\to \\text{N}_2(g) + 3\\text{H}_2(g)$.",
     options: [
+      "(a) negative, (b) negative, (c) positive",
       "(a) negative, (b) positive, (c) positive",
       "(a) positive, (b) negative, (c) negative",
-      "(a) negative, (b) negative, (c) positive",
       "(a) positive, (b) positive, (c) negative",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "(a) $3\\text{ mol gas} \\to 2\\text{ mol gas}$ ($\\Delta S < 0$); (b) solid $\\to$ liquid gains rotational/translational freedom ($\\Delta S > 0$); (c) $2\\text{ mol gas} \\to 4\\text{ mol gas}$ ($\\Delta S > 0$).",
     ],
@@ -287,8 +287,8 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     options: [
       "$\\Delta_f H^\\circ$ and $\\Delta_f G^\\circ$ are $0$, while $\\bar{S}^\\circ = 205.0\\text{ J K}^{-1}\\text{ mol}^{-1} \\neq 0$",
       "All three ($\\Delta_f H^\\circ, \\Delta_f G^\\circ, \\bar{S}^\\circ$) are $0$",
+      "None of $\\Delta_f H^\\circ, \\Delta_f G^\\circ, \\bar{S}^\\circ$ equal $0$ at $298\\text{ K}$",
       "Only $\\bar{S}^\\circ = 0$ by the Third Law",
-      "None of them are $0$ at $298\\text{ K}$",
     ],
     correctIndex: 0,
     trapWarning: "Elements ONLY have S = 0 at 0 K (perfect crystal), NEVER at 298 K!",
@@ -307,12 +307,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "Using Boltzmann's equation $S = k_B \\ln W$, why does heating a substance or expanding a gas increase its entropy $S$?",
     options: [
+      "At $0\\text{ K}$ in a perfect crystal, $W = 0$ so $S = 0$",
+      "Expanding a gas decreases the distance between energy levels, reducing $W$",
       "Heating lets molecules access higher energy levels, and expansion brings box energy levels closer together—both multiply the number of accessible microstates $W$",
       "Heating decreases $W$ so $\\ln W$ becomes larger",
-      "Expanding a gas decreases the distance between energy levels, reducing $W$",
-      "At $0\\text{ K}$ in a perfect crystal, $W = 0$ so $S = 0$",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "A perfect crystal at $0\\text{ K}$ has $W = 1 \\Rightarrow S = k_B \\ln 1 = 0$. Expansion, mixing, heating, and phase transitions all increase the number of ways energy can be distributed ($W$), raising $S$.",
     ],
@@ -328,12 +328,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "A reaction runs inside a sealed, rigid steel container held at constant temperature $T$. Which state function determines spontaneity?",
     options: [
-      "Helmholtz energy $A = U - TS$ (spontaneous if $\\Delta A < 0$)",
       "Gibbs energy $G = H - TS$ (spontaneous if $\\Delta G < 0$)",
-      "Enthalpy $H = U + PV$ (spontaneous if $\\Delta H < 0$)",
+      "Helmholtz energy $A = U - TS$ (spontaneous if $\\Delta A < 0$)",
       "System entropy $S$ alone (spontaneous if $\\Delta S_{\\text{sys}} > 0$)",
+      "Enthalpy $H = U + PV$ (spontaneous if $\\Delta H < 0$)",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Rigid container = constant $V$ (not constant $P$). Constant $T$ and $V$ spontaneity criterion is $dA \\le 0$ ($\\Delta A < 0$).",
     ],
@@ -349,12 +349,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "A reaction has $\\Delta H > 0$ and $\\Delta S > 0$ (such as $\\text{CaCO}_3(s) \\to \\text{CaO}(s) + \\text{CO}_2(g)$). When is it spontaneous?",
     options: [
-      "Only at high temperatures ($T > \\Delta H / \\Delta S$), where the $-T\\Delta S$ term outweighs $+\\Delta H$",
       "Only at low temperatures ($T < \\Delta H / \\Delta S$)",
       "At all temperatures",
       "Never spontaneous at any temperature",
+      "Only at high temperatures ($T > \\Delta H / \\Delta S$), where the $-T\\Delta S$ term outweighs $+\\Delta H$",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "Table 5.1: ($+, +$) is entropy-driven at high $T$; ($-, -$) is enthalpy-driven at low $T$; ($-, +$) is always spontaneous; ($+, -$) is never spontaneous.",
     ],
@@ -370,12 +370,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "At $298\\text{ K}$, $\\text{C(diamond)} \\to \\text{C(graphite)}$ has $\\Delta_r G^\\circ = -2.87\\text{ kJ mol}^{-1}$ and glucose combustion has $\\Delta_r G^\\circ = -2879\\text{ kJ mol}^{-1}$. Why do diamonds and glucose sit unchanged in air?",
     options: [
+      "Because $\\Delta S < 0$ prevents the reaction from starting",
+      "At $298\\text{ K}$, $\\Delta_f G^\\circ$ applies only to gases",
       "Thermodynamics ($\\Delta G < 0$) predicts direction/equilibrium, NOT speed—both face huge activation energy barriers (kinetics)",
       "Air pressure shifts $\\Delta G$ to positive via $V\\Delta P$",
-      "At $298\\text{ K}$, $\\Delta_f G^\\circ$ applies only to gases",
-      "Because $\\Delta S < 0$ prevents the reaction from starting",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "Spontaneous never means fast: $\\Delta G < 0$ tells you which way is downhill, while activation energy $E_a$ controls how fast molecules cross the barrier.",
     ],
@@ -391,12 +391,12 @@ export const QUESTIONS_THERMO: QuestionItem[] = [
     prompt:
       "From $dG = V\\,dP - S\\,dT$, how does molar Gibbs energy $\\bar{G}$ respond to increasing temperature at constant $P$ and increasing pressure at constant $T$?",
     options: [
-      "Increasing $T$ always lowers $\\bar{G}$ (steepest for gases since $\\bar{S}_{\\text{gas}}$ is largest); increasing $P$ always raises $\\bar{G}$ (strongly for gases, negligibly for liquids/solids)",
       "Increasing $T$ raises $\\bar{G}$ for solids and lowers it for gases",
       "Increasing $P$ lowers $\\bar{G}$ for ideal gases via $\\Delta G = -nRT\\ln(P_2/P_1)$",
       "Because $V$ and $S$ can be negative, $\\bar{G}$ has unpredictable slopes",
+      "Increasing $T$ always lowers $\\bar{G}$ (steepest for gases since $\\bar{S}_{\\text{gas}}$ is largest); increasing $P$ always raises $\\bar{G}$ (strongly for gases, negligibly for liquids/solids)",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "$(\\partial G/\\partial T)_P = -S < 0$ (gases drop fastest because they have the largest $S$), and $(\\partial G/\\partial P)_T = V > 0$ (large for gases, tiny $V\\Delta P$ for liquids/solids).",
     ],

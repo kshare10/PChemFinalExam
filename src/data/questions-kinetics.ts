@@ -12,12 +12,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "In $2\\text{N}_2\\text{O}_5 \\to 4\\text{NO}_2 + \\text{O}_2$, how does the magnitude of $d[\\text{NO}_2]/dt$ compare to $-d[\\text{N}_2\\text{O}_5]/dt$, and why do we divide by stoichiometric coefficients?",
     options: [
-      "$\\text{NO}_2$ forms $2\\times$ as fast as $\\text{N}_2\\text{O}_5$ disappears; dividing by coefficients gives a single unique reaction rate",
-      "$\\text{NO}_2$ forms at half the speed of $\\text{N}_2\\text{O}_5$ consumption",
       "Every species changes concentration at the exact same rate regardless of coefficients",
+      "$\\text{NO}_2$ forms at half the speed of $\\text{N}_2\\text{O}_5$ consumption",
       "Stoichiometric coefficients directly give the reaction orders $x$ and $y$",
+      "$\\text{NO}_2$ forms $2\\times$ as fast as $\\text{N}_2\\text{O}_5$ disappears; dividing by coefficients gives a single unique reaction rate",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     trapWarning: "Do not confuse stoichiometric rate normalization (1/a) with reaction orders!",
     fullSolution: [
       "$\\text{rate} = -\\frac{1}{2}d[\\text{N}_2\\text{O}_5]/dt = +\\frac{1}{4}d[\\text{NO}_2]/dt = +d[\\text{O}_2]/dt$. Thus $\\text{NO}_2$ forms $2\\times$ faster than $\\text{N}_2\\text{O}_5$ drops and $4\\times$ faster than $\\text{O}_2$ forms.",
@@ -34,12 +34,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "Which of the following changes will alter the rate constant $k$ of a gas-phase reaction?",
     options: [
-      "Changing temperature, adding a catalyst, or switching to a liquid solvent",
       "Doubling the container volume",
       "Injecting more reactant gas at constant temperature",
-      "All of the above change $k$",
+      "Changing temperature, adding a catalyst, or switching to a liquid solvent",
+      "All three perturbations (temperature, volume, concentration) change $k$",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     trapWarning: "Changing concentration or volume changes the RATE, NEVER the rate constant k!",
     fullSolution: [
       "From HW 15.64: concentration/pressure/volume changes alter rate, NOT $k$. Only $T$ (Arrhenius), a catalyst (new path/lower $E_a$), or solvent (new mechanism) change $k$.",
@@ -56,12 +56,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "Why is the decomposition of $\\text{PH}_3$ or $\\text{NH}_3$ on a hot tungsten catalyst zero order at high pressure ($\\ge 1\\text{ atm}$) yet first order at very low pressure?",
     options: [
-      "At high $P$ every catalytic site is saturated ($\\theta = 1$), so adding more gas cannot speed up surface turnover; at low $P$ sites are empty so rate $\\propto P$",
+      "Zero order means $\\text{PH}_3$ is not consumed during the reaction",
       "At high pressure $\\text{PH}_3$ stops colliding with the metal",
       "At low pressure the activation energy $E_a$ drops to zero",
-      "Zero order means $\\text{PH}_3$ is not consumed during the reaction",
+      "At high $P$ every catalytic site is saturated ($\\theta = 1$), so adding more gas cannot speed up surface turnover; at low $P$ sites are empty so rate $\\propto P$",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "Think of a toll-booth queue: once all catalytic surface sites are full, the rate plateaus at a constant $k$ (zero order). Increasing catalyst surface area speeds it up.",
     ],
@@ -77,12 +77,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "A reaction starting at $1.00\\text{ M}$ reaches $0.50\\text{ M}$ at $20\\text{ s}$, $0.25\\text{ M}$ at $60\\text{ s}$, and $0.125\\text{ M}$ at $140\\text{ s}$. What is its reaction order and which plot gives a straight line?",
     options: [
-      "Second order ($t_{1/2}$ doubles: $20, 40, 80\\text{ s}$); $1/[A]$ vs $t$ is linear with slope $+k$",
-      "First order; $\\ln[A]$ vs $t$ is linear with slope $-k$",
-      "Zero order; $[A]$ vs $t$ is linear with slope $-k$",
       "Second order; $1/[A]$ vs $t$ is linear with slope $-k$",
+      "Second order ($t_{1/2}$ doubles: $20, 40, 80\\text{ s}$); $1/[A]$ vs $t$ is linear with slope $+k$",
+      "Zero order; $[A]$ vs $t$ is linear with slope $-k$",
+      "First order; $\\ln[A]$ vs $t$ is linear with slope $-k$",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Successive half-lives double ($20\\to 40\\to 80\\text{ s}$) because $t_{1/2} = 1/(k[A]_0)$ increases as $[A]_0$ halves. Plot $1/[A]$ vs $t$ for slope $+k$.",
     ],
@@ -98,12 +98,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "For hydrolysis $\\text{CH}_3\\text{COCl} + \\text{H}_2\\text{O}$ in aqueous solution ($[\\text{H}_2\\text{O}] = 55.5\\text{ M}$), the true rate law is $\\text{rate} = k'[\\text{CH}_3\\text{COCl}][\\text{H}_2\\text{O}]$. Why does it behave as first order, and how do you recover $k'$?",
     options: [
-      "$[\\text{H}_2\\text{O}]$ barely changes so it folds into $k_{\\text{obs}} = k'[\\text{H}_2\\text{O}]$; measure $k_{\\text{obs}}$ at several $[\\text{H}_2\\text{O}]$ and plot $k_{\\text{obs}}$ vs $[\\text{H}_2\\text{O}]$ (slope $= k'$)",
       "Water is a catalyst so its order is always zero",
-      "Because $[\\text{H}_2\\text{O}] = 55.5\\text{ M}$, $k_{\\text{obs}} = k' / [\\text{H}_2\\text{O}]$",
+      "$[\\text{H}_2\\text{O}]$ barely changes so it folds into $k_{\\text{obs}} = k'[\\text{H}_2\\text{O}]$; measure $k_{\\text{obs}}$ at several $[\\text{H}_2\\text{O}]$ and plot $k_{\\text{obs}}$ vs $[\\text{H}_2\\text{O}]$ (slope $= k'$)",
       "Water only joins after the rate-determining step",
+      "Because $[\\text{H}_2\\text{O}] = 55.5\\text{ M}$, $k_{\\text{obs}} = k' / [\\text{H}_2\\text{O}]$",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Isolation / pseudo-first-order method: excess reactant concentration stays essentially constant, folding into $k_{\\text{obs}} = k'[B]_0$. Varying $[B]_0$ yields $k'$ from the slope.",
     ],
@@ -120,9 +120,9 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
       "In $A \\xrightarrow{k_1\\,(0\\text{th})} B \\xrightarrow{k_2\\,(1\\text{st})} C$ ($[B]_0 = 0$), blood concentration follows $[B](t) = \\frac{k_1}{k_2}(1 - e^{-k_2 t})$. What happens at long times ($t \\to \\infty$) and right after dosing stops ($k_1 \\to 0$)?",
     options: [
       "$[B]$ plateaus at steady state $k_1/k_2$ (in = out), then decays exponentially as $e^{-k_2 t}$ once dosing stops",
-      "$[B]$ grows linearly forever without bound, then drops linearly",
-      "$[B]$ peaks and immediately drops to $0$ before treatment stops",
       "The plateau height is $k_2/k_1$, independent of dose rate $k_1$",
+      "$[B]$ peaks and immediately drops to $0$ before treatment stops",
+      "$[B]$ grows linearly forever without bound, then drops linearly",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -140,12 +140,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "What does the principle of microscopic reversibility require for a mechanism at equilibrium (such as $A \\rightleftharpoons B$ or a closed reaction triangle)?",
     options: [
-      "Every elementary step must proceed forward and backward at equal rates along the exact same pathway and transition state ($K = k_1/k_{-1}$)",
       "A cyclic loop $A \\to B \\to C \\to A$ can sustain equilibrium with one-way arrows",
+      "Every elementary step must proceed forward and backward at equal rates along the exact same pathway and transition state ($K = k_1/k_{-1}$)",
       "The reverse reaction takes a lower-energy alternate transition state",
       "At equilibrium, both $k_1$ and $k_{-1}$ drop to zero",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Microscopic reversibility forbids one-way cyclic equilibrium loops; forward and reverse paths traverse the identical saddle point ($k_1 k_2 k_3 = k_{-1} k_{-2} k_{-3}$).",
     ],
@@ -162,9 +162,9 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
       "For $2\\text{H}_2 + 2\\text{NO} \\to 2\\text{H}_2\\text{O} + \\text{N}_2$, experiment gives $\\text{rate} = k[\\text{NO}]^2[\\text{H}_2]$. Which mechanism is consistent with this rate law?",
     options: [
       "Fast: $2\\text{NO} \\rightleftharpoons \\text{N}_2\\text{O}_2$ ($K$); Slow: $\\text{N}_2\\text{O}_2 + \\text{H}_2 \\to \\text{N}_2\\text{O} + \\text{H}_2\\text{O}$; Fast: $\\text{N}_2\\text{O} + \\text{H}_2 \\to \\text{N}_2 + \\text{H}_2\\text{O}$",
+      "Fast: $\\text{H}_2 \\rightleftharpoons 2\\text{H}$; Slow: $\\text{H} + \\text{NO} \\to \\text{HNO}$",
       "Slow: $\\text{NO} + \\text{H}_2 \\to \\text{N} + \\text{H}_2\\text{O}$; Fast: $\\text{N} + \\text{NO} + \\text{H}_2 \\to \\text{N}_2 + \\text{H}_2\\text{O}$",
       "Single elementary step: $2\\text{H}_2 + 2\\text{NO} \\to 2\\text{H}_2\\text{O} + \\text{N}_2$",
-      "Fast: $\\text{H}_2 \\rightleftharpoons 2\\text{H}$; Slow: $\\text{H} + \\text{NO} \\to \\text{HNO}$",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -182,12 +182,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "In the thermal $\\text{H}_2 + \\text{Br}_2 \\to 2\\text{HBr}$ chain reaction, $\\frac{d[\\text{HBr}]}{dt} = \\frac{\\alpha[\\text{H}_2][\\text{Br}_2]^{1/2}}{1 + \\beta[\\text{HBr}]/[\\text{Br}_2]}$. Why is $[\\text{Br}_2]$ raised to the $1/2$ power, and why does $[\\text{HBr}]$ appear in the denominator?",
     options: [
+      "Chain reactions always have $1/2$ order in every reactant",
       "Br atoms form and terminate in pairs ($[\\text{Br}]^2 \\propto [\\text{Br}_2] \\Rightarrow [\\text{Br}] \\propto [\\text{Br}_2]^{1/2}$), and product $\\text{HBr}$ inhibits by intercepting $\\text{H}$ atoms ($\\text{H} + \\text{HBr} \\to \\text{H}_2 + \\text{Br}$)",
       "$\\text{Br}_2$ is a catalyst in a pre-equilibrium step; $\\text{HBr}$ increases the rate",
       "Initiation consumes two $\\text{H}_2$ molecules simultaneously",
-      "Chain reactions always have $1/2$ order in every reactant",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Steady state on $\\text{Br}$ equates initiation ($\\text{Br}_2 \\to 2\\text{Br}$) and termination ($2\\text{Br} \\to \\text{Br}_2$), giving $[\\text{Br}] \\propto \\sqrt{[\\text{Br}_2]}$. Inhibition ($\text{H} + \\text{HBr} \\to \\text{H}_2 + \\text{Br}$) slows product formation.",
     ],
@@ -203,12 +203,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "Unlike normal Arrhenius reactions, $2\\text{NO} + \\text{O}_2 \\to 2\\text{NO}_2$ gets SLOWER when heated, while enzyme-catalyzed reactions rise then plunge. Why?",
     options: [
-      "$2\\text{NO} \\rightleftharpoons (\\text{NO})_2$ is an exothermic pre-equilibrium whose $K$ drops faster with $T$ than the slow step rises; enzymes denature (unfold) above their optimum $T$",
-      "$2\\text{NO} + \\text{O}_2$ has a negative activation energy barrier on its potential-energy surface; enzymes freeze at high $T$",
-      "Heating lowers the collision energy of $\\text{NO}$ molecules",
       "Both reactions have $E_a = 0$",
+      "$2\\text{NO} \\rightleftharpoons (\\text{NO})_2$ is an exothermic pre-equilibrium whose $K$ drops faster with $T$ than the slow step rises; enzymes denature (unfold) above their optimum $T$",
+      "Heating lowers the collision energy of $\\text{NO}$ molecules",
+      "$2\\text{NO} + \\text{O}_2$ has a negative activation energy barrier on its potential-energy surface; enzymes freeze at high $T$",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Figure 15.8: (a) normal Arrhenius rise; (b) enzyme rises then denatures; (c) exothermic pre-equilibrium makes $k_{\\text{obs}} = k'K$ decrease with $T$; (d) chain explosion jumps abruptly.",
     ],
@@ -225,9 +225,9 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
       "How does an activated complex ($X^\\ddagger$) differ fundamentally from a reaction intermediate on a potential-energy surface?",
     options: [
       "An intermediate sits in a local potential-energy minimum (valley) and can be isolated, whereas the activated complex sits at a saddle point (maximum along the reaction coordinate) and is always decomposing",
-      "An activated complex sits at the bottom of the product valley",
-      "Intermediates exist only in zero-order reactions",
       "They are two names for the same species",
+      "Intermediates exist only in zero-order reactions",
+      "An activated complex sits at the bottom of the product valley",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -246,8 +246,8 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
       "In Eyring's thermodynamic formulation ($k = \\frac{k_B T}{h} e^{\\Delta S^{\\circ\\ddagger}/R} e^{-\\Delta H^{\\circ\\ddagger}/RT} M^{1-m}$), why is $\\Delta S^{\\circ\\ddagger}$ typically negative for a bimolecular association or urea hydrolysis in water?",
     options: [
       "Two separate reactants (plus organized solvation shell) combine into a single more constrained transition state, lowering entropy",
-      "The frequency factor $k_B T / h$ is negative at $298\\text{ K}$",
       "Because $\\Delta H^{\\circ\\ddagger} = E_a - RT$ forces $\\Delta S^{\\circ\\ddagger} < 0$",
+      "The frequency factor $k_B T / h$ is negative at $298\\text{ K}$",
       "Because the activated complex has higher translational freedom than two free molecules",
     ],
     correctIndex: 0,
@@ -266,12 +266,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "For $\\text{H}^+ + \\text{F}^n \\to \\text{U}^\\ddagger$ (where $\\log\\gamma_i = -0.509 z_i^2\\sqrt{I}$), a plot of $\\log k$ vs $\\sqrt{I}$ has slope $+4.08$. What is the protein's charge $n$, and why does salt speed up the reaction?",
     options: [
-      "$n = +4$; slope $= 1.02 n$, and added salt shields electrostatic repulsion between $\\text{H}^+$ and positive $\\text{F}^{4+}$",
       "$n = +8$; slope $= 0.509 n$, and salt catalyzes proton transfer directly",
-      "$n = -4$; opposite charges attract faster in concentrated salt",
+      "$n = +4$; slope $= 1.02 n$, and added salt shields electrostatic repulsion between $\\text{H}^+$ and positive $\\text{F}^{4+}$",
       "$n = +2$; slope $= 2.04 n$ from $(n+1)^2$",
+      "$n = -4$; opposite charges attract faster in concentrated salt",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     trapWarning: "Do NOT forget the factor of 2 in 1.02 n! 1² + n² − (n+1)² = −2n, so −0.509(−2n) = +1.018 n ≈ +1.02 n.",
     fullSolution: [
       "$\\log k = \\log k_0 + 1.02 n \\sqrt{I} \\Rightarrow n = 4.08 / 1.02 = +4$.",
@@ -289,12 +289,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "How does the solvent 'cage' effect alter an encounter between two low-$E_a$ solute molecules in solution compared to a collision in the gas phase?",
     options: [
-      "Surrounding solvent traps the pair together for hundreds of collisions per encounter, minimizing steric/orientation barriers so diffusion speed limits the rate",
-      "Solvent separates reactants immediately after one bounce, slowing all reactions",
-      "The solvent cage raises $E_a$ by $40\\text{ kJ/mol}$",
       "The cage prevents any rotational motion inside solution",
+      "The solvent cage raises $E_a$ by $40\\text{ kJ/mol}$",
+      "Solvent separates reactants immediately after one bounce, slowing all reactions",
+      "Surrounding solvent traps the pair together for hundreds of collisions per encounter, minimizing steric/orientation barriers so diffusion speed limits the rate",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "Section 15.9: gas molecules bounce apart after a single collision; solution encounters trap solutes in a solvent cage for hundreds of repeated collisions, allowing them to find the reactive orientation.",
     ],
@@ -310,12 +310,12 @@ export const QUESTIONS_KINETICS: QuestionItem[] = [
     prompt:
       "For $v_0 = \\frac{k_2[E]_0[S]}{K_M + [S]}$, what are the reaction order in $[S]$ and the physical meaning of $K_M$ when $[S] \\gg K_M$ vs $v_0 = V_{\\max}/2$?",
     options: [
-      "At $[S] \\gg K_M$, rate plateaus at $V_{\\max} = k_2[E]_0$ (0th order, enzyme saturated); $K_M$ is the $[S]$ where $v_0 = V_{\\max}/2$",
       "At $[S] \\gg K_M$, rate becomes 2nd order in $[S]$; $K_M = V_{\\max}/[E]_0$",
-      "At $[S] \\ll K_M$, rate is 0th order in $[S]$; $[E]_0$ drops to zero over time",
+      "At $[S] \\gg K_M$, rate plateaus at $V_{\\max} = k_2[E]_0$ (0th order, enzyme saturated); $K_M$ is the $[S]$ where $v_0 = V_{\\max}/2$",
       "$K_M$ equals $k_1 / (k_{-1} + k_2)$",
+      "At $[S] \\ll K_M$, rate is 0th order in $[S]$; $[E]_0$ drops to zero over time",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Low $[S] \\ll K_M$: $v_0 \\approx (k_2[E]_0/K_M)[S]$ (1st order). High $[S] \\gg K_M$: $v_0 \\approx k_2[E]_0 = V_{\\max}$ (0th order). Setting $v_0 = V_{\\max}/2$ yields $[S] = K_M = (k_{-1}+k_2)/k_1$.",
     ],

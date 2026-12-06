@@ -12,12 +12,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "Even though bare $\\text{Mg}^{2+}$ ($0.65\\text{ Å}$) is much smaller than bare $\\text{Ba}^{2+}$ ($1.35\\text{ Å}$), hydrated $\\text{Mg}^{2+}$ is LARGER and moves slower in an electric field. Why?",
     options: [
-      "Same $+2$ charge packed into a smaller radius gives a stronger electric field, binding a larger, tighter hydration shell",
       "$\\text{Ba}^{2+}$ forms covalent bonds with water that shrink its radius",
-      "$\\text{Mg}^{2+}$ is a structure-breaking ion that lowers water viscosity",
+      "Same $+2$ charge packed into a smaller radius gives a stronger electric field, binding a larger, tighter hydration shell",
       "Water's dielectric constant $\\varepsilon = 78.54$ selectively repels $\\text{Ba}^{2+}$",
+      "$\\text{Mg}^{2+}$ is a structure-breaking ion that lowers water viscosity",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Hydrated radius runs opposite to bare ionic radius for ions of the same charge: smaller bare ion $\\Rightarrow$ higher surface charge density $\\Rightarrow$ stronger ion–dipole pull on more water layers.",
     ],
@@ -33,12 +33,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "Using Coulomb's law in a solvent ($F = \\frac{q_1 q_2}{4\\pi\\varepsilon_0\\varepsilon r^2}$) and molecular interactions, why does $\\text{NaCl}$ dissolve readily in water ($\\varepsilon = 78.54$) yet stay insoluble in benzene ($\\varepsilon = 4.6$)?",
     options: [
-      "Water is polar (ion–dipole hydration) and its high $\\varepsilon = 78.54$ weakens ion attraction $\\sim 80\\times$, whereas nonpolar benzene cannot solvate ions and its tiny $\\varepsilon$ leaves them tightly bound",
       "Benzene has a higher dielectric constant than water, repelling $\\text{Na}^+$",
       "Water reacts covalently with $\\text{Cl}^-$ to form HCl",
       "In benzene, thermal energy $k_B T$ is zero at $298\\text{ K}$",
+      "Water is polar (ion–dipole hydration) and its high $\\varepsilon = 78.54$ weakens ion attraction $\\sim 80\\times$, whereas nonpolar benzene cannot solvate ions and its tiny $\\varepsilon$ leaves them tightly bound",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "Water stabilizes separated ions via polar ion–dipole hydration and reduces electrostatic attraction by $1/\\varepsilon = 1/78.54$. Nonpolar benzene cannot solvate ions and only weakens the force by $1/4.6$.",
     ],
@@ -54,12 +54,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "Why do small/multivalent ions (like $\\text{Li}^+, \\text{Mg}^{2+}, \\text{F}^-$) increase water viscosity, and why does $\\text{H}^+$ conduct dramatically faster than $\\text{Na}^+$ despite strong hydration?",
     options: [
+      "$\\text{H}^+$ forms neutral ion pairs that move freely through water",
       "Structure-making ions order water beyond the first shell (raising viscosity), whereas $\\text{H}^+$ hops between adjacent water molecules instead of dragging a bulky hydration shell",
       "Structure-making ions break hydrogen bonds; $\\text{H}^+$ has the smallest hydrated shell",
       "Large $\\pm 1$ ions like $\\text{Cs}^+$ and $\\text{Cl}^-$ increase viscosity most strongly",
-      "$\\text{H}^+$ forms neutral ion pairs that move freely through water",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Small or highly charged ions order outer water layers (viscosity up), while large $\\pm 1$ ions ($\\text{K}^+, \\text{Cs}^+, \\text{Cl}^-, \\text{NO}_3^-$) break local structure (viscosity down). $\\text{H}^+$ is the mobility exception because protons hop across H-bonds.",
     ],
@@ -75,12 +75,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "In Table 7.5, $\\bar{S}^\\circ[\\text{Mg}^{2+}(aq)] = -138.1\\text{ J K}^{-1}\\text{ mol}^{-1}$ and $\\bar{S}^\\circ[\\text{Fe}^{3+}(aq)] = -315.9\\text{ J K}^{-1}\\text{ mol}^{-1}$. How can an ion have a NEGATIVE standard entropy without violating the Third Law?",
     options: [
-      "Ion thermodynamic tables set $\\bar{S}^\\circ[\\text{H}^+(aq)] = 0$ as reference; small/highly charged ions order water even more strongly than $\\text{H}^+$",
-      "Multivalent ions have $W < 1$ microstates at $298\\text{ K}$",
       "Hydration is an endothermic process so $q_{\\text{rev}} < 0$",
       "They violate the Third Law because aqueous solutions are non-crystalline",
+      "Multivalent ions have $W < 1$ microstates at $298\\text{ K}$",
+      "Ion thermodynamic tables set $\\bar{S}^\\circ[\\text{H}^+(aq)] = 0$ as reference; small/highly charged ions order water even more strongly than $\\text{H}^+$",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "Single-ion values are measured relative to $\\text{H}^+(aq) = 0$. Ions that organize water more tightly than $\\text{H}^+$ show negative relative $\\bar{S}^\\circ$; large $\\pm 1$ ions ($\\text{NO}_3^- = +146.4$) are positive.",
     ],
@@ -96,12 +96,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "How does the Wien effect (conductance jumping sharply at electric fields around $2\\times 10^5\\text{ V/cm}$) provide experimental proof of the Debye–Hückel ionic atmosphere?",
     options: [
-      "In an intense field, the central ion escapes in $\\sim 5\\times 10^{-9}\\text{ s}$—faster than the oppositely charged atmosphere can re-form ($10^{-7}\\text{ s}$)—removing the drag",
       "High electric fields freeze water molecules into ice around the ion",
-      "At high fields, $\\gamma_\\pm$ drops to zero so concentration rises",
       "The field neutralizes cation and anion charges into ion pairs",
+      "In an intense field, the central ion escapes in $\\sim 5\\times 10^{-9}\\text{ s}$—faster than the oppositely charged atmosphere can re-form ($10^{-7}\\text{ s}$)—removing the drag",
+      "At high fields, $\\gamma_\\pm$ drops to zero so concentration rises",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "Normally an asymmetrical lagging ionic atmosphere drags a moving ion back. Escaping faster than the $10^{-7}\\text{ s}$ relaxation time eliminates that drag, confirming the cloud exists.",
     ],
@@ -117,12 +117,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "Why does adding small amounts of an inert salt ($I < 0.5\\text{ M}$) INCREASE the solubility of $\\text{AgCl}$ or a protein (salting in), whereas high salt precipitates proteins (salting out)?",
     options: [
-      "Low $I$ lowers $\\gamma_\\pm$ via the ionic atmosphere so more solid dissolves to satisfy $K^\\circ_{sp} = \\gamma_\\pm^2 K_{sp}$; high $I$ ties up water hydrating the added salt, leaving too little free water for the protein",
-      "Low $I$ raises $\\gamma_\\pm > 1$; high $I$ forms covalent bonds with the protein",
       "Added inert salt shares a common ion with $\\text{AgCl}$",
+      "Low $I$ raises $\\gamma_\\pm > 1$; high $I$ forms covalent bonds with the protein",
+      "Low $I$ lowers $\\gamma_\\pm$ via the ionic atmosphere so more solid dissolves to satisfy $K^\\circ_{sp} = \\gamma_\\pm^2 K_{sp}$; high $I$ ties up water hydrating the added salt, leaving too little free water for the protein",
       "Debye–Hückel predicts $\\gamma_\\pm$ increases linearly with $\\sqrt{I}$",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "Salting in: $\\log(S/S^\\circ) = +0.509|z_+z_-|\\sqrt{I} > 0$. Salting out: the $-K'I$ term dominates at high $I$ as water is sequestered by ions like $\\text{Na}_2\\text{SO}_4$ or $(\\text{NH}_4)_2\\text{SO}_4$.",
     ],
@@ -138,12 +138,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "Pure water contains $0.25\\text{ M}$ $\\text{KCl}$ at $25\\,^\\circ\\text{C}$ ($K_w = a_{\\text{H}^+} a_{\\text{OH}^-} = 10^{-14}$). Compare concentration-pH ($-\\log[\\text{H}_3\\text{O}^+]$) vs activity-pH ($-\\log a_{\\text{H}_3\\text{O}^+}$).",
     options: [
-      "Activity pH stays $7.00$, while concentration pH drops to $6.75$ (since $\\gamma = 0.557$ raises $[\\text{H}_3\\text{O}^+]$)",
-      "Both pH definitions remain $7.00$ because $\\text{KCl}$ is a neutral salt",
       "Activity pH drops to $6.75$, while concentration pH stays $7.00$",
+      "Both pH definitions remain $7.00$ because $\\text{KCl}$ is a neutral salt",
       "Both pH definitions rise above $7.00$ because $\\gamma < 1$",
+      "Activity pH stays $7.00$, while concentration pH drops to $6.75$ (since $\\gamma = 0.557$ raises $[\\text{H}_3\\text{O}^+]$)",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     trapWarning: "K_w is thermodynamic (activity-based)! When γ drops to 0.557, [H₃O⁺] must rise to 10⁻⁷ / 0.557 = 1.80×10⁻⁷ M to keep a = 10⁻⁷.",
     fullSolution: [
       "$I = 0.25\\text{ M} \\Rightarrow \\log\\gamma = -0.509\\sqrt{0.25} = -0.2545 \\Rightarrow \\gamma = 0.557$.",
@@ -161,12 +161,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "In a working Daniell cell ($\\text{Zn} | \\text{Zn}^{2+} || \\text{Cu}^{2+} | \\text{Cu}$), the zinc anode metal is negatively charged, yet anions from the salt bridge migrate TOWARD the anode compartment. Why?",
     options: [
-      "Oxidation ($\\text{Zn} \\to \\text{Zn}^{2+} + 2e^-$) builds up positive $\\text{Zn}^{2+}$ ions in the solution adjacent to the electrode, attracting anions to maintain electroneutrality",
-      "Negative electrons leave the metal and enter the salt bridge",
-      "Anions are oxidized directly at the copper cathode",
       "The porous plug blocks cations from entering the cathode compartment",
+      "Negative electrons leave the metal and enter the salt bridge",
+      "Oxidation ($\\text{Zn} \\to \\text{Zn}^{2+} + 2e^-$) builds up positive $\\text{Zn}^{2+}$ ions in the solution adjacent to the electrode, attracting anions to maintain electroneutrality",
+      "Anions are oxidized directly at the copper cathode",
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     fullSolution: [
       "Electrons stay in the metal/wire; the surrounding solution accumulates positive $\\text{Zn}^{2+}$ charge, which draws salt-bridge anions into the anode compartment.",
     ],
@@ -182,12 +182,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "If you multiply the Daniell cell equation by $2$ ($2\\text{Zn} + 2\\text{Cu}^{2+} \\to 2\\text{Zn}^{2+} + 2\\text{Cu}$), which quantities DO double?",
     options: [
-      "$\\nu$ and $\\ln Q$ double (while $E^\\circ$ and $E$ stay unchanged, and $Q$ is squared)",
       "$E^\\circ$, $E$, and $\\nu$ all double",
+      "$\\nu$ and $\\ln Q$ double (while $E^\\circ$ and $E$ stay unchanged, and $Q$ is squared)",
       "Only $E^\\circ$ doubles; $\\nu$ stays $2$",
       "$\\nu$ doubles and $Q$ doubles, so $E$ is halved",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     trapWarning: "E and E° are intensive! Doubling ν cancels doubling ln Q inside (RT/νF) ln Q.",
     fullSolution: [
       "$\\nu$ goes from $2 \\to 4$ (doubles); $Q = ([\\text{Zn}^{2+}]/[\\text{Cu}^{2+}])^2$ is squared, so $\\ln Q$ doubles; $E^\\circ$ and $E$ are unchanged.",
@@ -204,12 +204,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "In Table 9.1, $\\text{F}_2 + 2e^- \\to 2\\text{F}^-$ has $E^\\circ = +2.87\\text{ V}$ and $\\text{Li}^+ + e^- \\to \\text{Li}$ has $E^\\circ = -3.05\\text{ V}$. Which species is the strongest reducing agent?",
     options: [
-      "$\\text{Li}(s)$ metal (most negative $E^\\circ$ means its reverse oxidation is most favorable)",
-      "$\\text{F}_2(g)$ (most positive $E^\\circ$)",
       "$\\text{Li}^+(aq)$ ion",
+      "$\\text{F}_2(g)$ (most positive $E^\\circ$)",
       "$\\text{F}^-(aq)$ ion",
+      "$\\text{Li}(s)$ metal (most negative $E^\\circ$ means its reverse oxidation is most favorable)",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "More positive $E^\\circ \\Rightarrow$ stronger oxidizing agent ($\\text{F}_2$). More negative $E^\\circ \\Rightarrow$ reduced form ($\\text{Li}$) is the strongest reducing agent.",
     ],
@@ -226,9 +226,9 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
       "How do you extract $\\Delta_r S^\\circ$ and $\\Delta_r H^\\circ$ for an electron-transfer protein (such as cytochrome P450) using cyclic voltammetry at several temperatures?",
     options: [
       "Find $E^\\circ$ (midpoint of oxidation & reduction peaks) at each $T$; plot $E^\\circ$ vs $T$ so slope gives $\\Delta_r S^\\circ = \\nu F (\\partial E^\\circ / \\partial T)_P$, then $\\Delta_r G^\\circ = -\\nu F E^\\circ$ and $\\Delta_r H^\\circ = \\Delta_r G^\\circ + T\\Delta_r S^\\circ$",
-      "Measure peak current vs scan rate; slope equals $\\Delta_r H^\\circ$",
-      "Add the oxidation and reduction peak voltages to get $\\Delta_r S^\\circ$ directly",
       "Use $\\Delta_r S^\\circ = -\\nu F E^\\circ / T$ at a single temperature",
+      "Add the oxidation and reduction peak voltages to get $\\Delta_r S^\\circ$ directly",
+      "Measure peak current vs scan rate; slope equals $\\Delta_r H^\\circ$",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -246,12 +246,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "Why can't $E^\\circ(\\text{Li}^+/\\text{Li}) = -3.05\\text{ V}$ be measured directly with a lithium rod in aqueous $\\text{LiCl}$, and what keeps a calomel reference electrode's potential constant?",
     options: [
-      "Lithium reacts violently with water (so $E^\\circ$ comes from thermochemical $\\Delta_r G^\\circ / -\\nu F$); saturated $\\text{KCl}$ locks $[\\text{Cl}^-]$ constant in a calomel electrode",
       "Lithium has $E^\\circ = 0$ vs SHE; calomel uses a glass bulb selective for $\\text{H}^+$",
-      "Lithium dissolves only in benzene; calomel uses $\\text{Pt} | \\text{H}_2$",
+      "Lithium reacts violently with water (so $E^\\circ$ comes from thermochemical $\\Delta_r G^\\circ / -\\nu F$); saturated $\\text{KCl}$ locks $[\\text{Cl}^-]$ constant in a calomel electrode",
       "Lithium's $\\nu = 2$ makes Nernst undefined in water",
+      "Lithium dissolves only in benzene; calomel uses $\\text{Pt} | \\text{H}_2$",
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     fullSolution: [
       "Water-reactive metals (alkali, $\\text{Ca, Sr, Ba}$) cannot use simple metal electrodes in water—their $E^\\circ$ is computed from $\\Delta_r H^\\circ$ and $\\Delta_r S^\\circ$. Calomel ($\\text{Pt}|\\text{Hg}|\\text{Hg}_2\\text{Cl}_2|\\text{Cl}^-$) maintains fixed $[\\text{Cl}^-]$ via saturated $\\text{KCl}$.",
     ],
@@ -268,9 +268,9 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
       "A mercury concentration cell $\\text{Hg}|\\text{soln A}(0.263\\text{ g/L})||\\text{soln B}(2.63\\text{ g/L})|\\text{Hg}$ gives $E = 0.0289\\text{ V}$ at $18\\,^\\circ\\text{C}$ ($291.15\\text{ K}$). Why does this prove the ion is $\\text{Hg}_2^{2+}$ rather than $\\text{Hg}^+$?",
     options: [
       "At $291.15\\text{ K}$, $-(RT/F)\\ln(0.100) = 0.0578\\text{ V}$; getting half that ($0.0289\\text{ V}$) requires $\\nu = 2$ ($\\text{Hg}_2^{2+}$)",
-      "Because $\\text{Hg}^+$ has $E^\\circ = 0.0289\\text{ V}$ while $\\text{Hg}_2^{2+}$ has $E^\\circ = 0$",
-      "Because $0.263/2.63 = 0.100$ makes $\\nu = 1$ give $0.0145\\text{ V}$",
       "Because concentration cells only work for divalent ions",
+      "Because $0.263/2.63 = 0.100$ makes $\\nu = 1$ give $0.0145\\text{ V}$",
+      "Because $\\text{Hg}^+$ has $E^\\circ = 0.0289\\text{ V}$ while $\\text{Hg}_2^{2+}$ has $E^\\circ = 0$",
     ],
     correctIndex: 0,
     fullSolution: [
@@ -288,12 +288,12 @@ export const QUESTIONS_ELECTRO: QuestionItem[] = [
     prompt:
       "In a concentration cell, which compartment is the cathode, and why can an $\\text{H}_2$–$\\text{O}_2$ or propane fuel cell exceed the Carnot efficiency limit?",
     options: [
-      "The more concentrated compartment is ALWAYS the cathode ($E > 0$ until equalized); fuel cells bypass combustion heat and convert $\\Delta G$ directly into electrical work ($-\\nu FE$)",
-      "The more dilute compartment is the cathode; fuel cells operate at $T_1 = 0\\text{ K}$",
-      "Both sides start at equal concentration; fuel cells use a Carnot cycle in reverse",
       "The cathode is determined by whichever side has a larger metal rod",
+      "Both sides start at equal concentration; fuel cells use a Carnot cycle in reverse",
+      "The more dilute compartment is the cathode; fuel cells operate at $T_1 = 0\\text{ K}$",
+      "The more concentrated compartment is ALWAYS the cathode ($E > 0$ until equalized); fuel cells bypass combustion heat and convert $\\Delta G$ directly into electrical work ($-\\nu FE$)",
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     fullSolution: [
       "Dilution runs spontaneously ($[\\text{conc}] \\to [\\text{dilute}]$), so the concentrated side receives electrons and reduces ions (cathode). Fuel cells are isothermal electrochemical devices, not heat engines.",
     ],
